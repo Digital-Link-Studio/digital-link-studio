@@ -4,16 +4,51 @@ Marketing website for Digital Link Studio, built with [Astro](https://astro.buil
 
 ## Structure
 
+The homepage uses the new design. The other pages keep the previous design until they are moved over, so for now there are two sets of layouts and styles.
+
 ```
-src/pages/           One file per page (index.astro becomes index.html)
-src/layouts/         BaseLayout.astro: the <head>, skip link, header and footer shared by every page
-src/components/      Header.astro and Footer.astro
-src/data/site.ts     Navigation links, booking link and button label, edited in one place
-src/styles/          styles.css: all styles, starting with design tokens (colors, fonts, spacing)
-src/scripts/         main.js: mobile menu, "How we help" menu, contact form
-public/assets/       Photos, logos, icons and fonts, copied to the site as they are
-astro.config.mjs     Astro settings
+src/pages/                 One file per page (index.astro becomes index.html),
+                           plus sitemap.xml.ts and robots.txt.ts
+src/layouts/
+  SiteLayout.astro         New design: <head>, skip link, SiteHeader, SiteFooter
+  BaseLayout.astro         Previous design, used by the other pages
+src/components/
+  SeoHead.astro            Title, description, canonical, social cards, JSON-LD (both layouts)
+  RouteSection.astro       A homepage section: one stop on "the route" (see site.css)
+  BrandMark.astro          The two-link logo mark, as inline SVG
+  site/                    New header, footer and the Human / Agent switch
+  home/                    One component per homepage section, in page order
+  Header.astro, Footer.astro   Previous design
+src/data/
+  site.ts                  Site name, URL, contact, booking link, page list: edit once
+  home.ts                  Homepage copy: logos, results, testimonials, plans, FAQs
+  team.ts                  Team names, roles, bios and photos
+  schema.ts                Structured data (schema.org JSON-LD) for every page
+src/styles/
+  site.css                 New design, with a table of contents at the top
+  styles.css               Previous design
+src/scripts/
+  site-header.js           New header: chooses the menu layout, runs "How we help"
+  main.js                  Previous design: menu and contact form
+src/assets/images/         Images optimised at build time (AVIF and WebP, sized)
+public/                    Files copied as they are: favicon, fonts, share image, _headers
+scripts/build-agent-files.mjs  Writes the Markdown pages and llms.txt after the build
 ```
+
+## Human and Agent versions
+
+Every page has two versions, linked by the "Human / Agent" switch in the header and footer:
+
+- **Human**: the page itself.
+- **Agent**: the same content as Markdown (`growth-audit.html` → `growth-audit.md`), for AI assistants.
+
+`npm run build` creates the Markdown files from the built pages, so they never drift from what people see. It also writes `llms.txt` (an index of the site for AI agents, see [llmstxt.org](https://llmstxt.org)) and `llms-full.txt` (every page in one file). Each page's `<head>` links its Markdown version with `<link rel="alternate" type="text/markdown">`.
+
+When adding a page, add it to `pages` and `footerPages` in `src/data/site.ts`. The sitemap, `llms.txt` and the Markdown files follow from that list.
+
+## Search and structured data
+
+Each page has a canonical URL, description, Open Graph and Twitter card tags, and a JSON-LD graph (`src/data/schema.ts`): Organization, WebSite and WebPage everywhere, BreadcrumbList on inner pages, and on the homepage the FAQ, the services with prices, and the team. Testimonials are not marked up as reviews, because Google does not allow businesses to review themselves. `robots.txt` welcomes all crawlers, including AI assistants, and points to `sitemap.xml`.
 
 ## Editing a page
 
@@ -44,10 +79,10 @@ Requires Node.js 22.23.4 or newer (see `.nvmrc`).
 ```
 npm install
 npm run dev        # live preview at http://localhost:4321
-npm run build      # builds the site into dist/
+npm run build      # builds the site into dist/, then the Markdown and llms.txt files
 npm run preview    # serves the built dist/ folder
 ```
 
 ## Hosting
 
-The build output is the `dist/` folder. On Cloudflare Pages use build command `npm run build` and output directory `dist`.
+The build output is the `dist/` folder. On Cloudflare Pages use build command `npm run build` and output directory `dist`. `public/_headers` sets the Markdown content type and long caching for hashed files; Cloudflare Pages reads it automatically.

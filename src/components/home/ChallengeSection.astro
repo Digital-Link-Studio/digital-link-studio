@@ -1,0 +1,23 @@
+---
+// The challenge: the four symptoms a founder recognises. Not a sequence, so not numbered.
+import RouteSection from '../RouteSection.astro';
+import { challenges } from '../../data/home';
+---
+<RouteSection stop="The Challenge" tone="stone">
+  <header class="section-heading">
+    <h2 class="section-heading__title">You hired good people. So why does it feel like this?</h2>
+    <p class="section-heading__intro">
+      You've built something real. Somewhere past that first win it stopped compounding,
+      and you can't hold all the pieces alone anymore.
+    </p>
+  </header>
+
+  <ul class="challenge-list">
+    {challenges.map((challenge) => (
+      <li class="challenge">
+        <h3 class="challenge__title">{challenge.title}</h3>
+        <p class="challenge__text">{challenge.text}</p>
+      </li>
+    ))}
+  </ul>
+</RouteSection>

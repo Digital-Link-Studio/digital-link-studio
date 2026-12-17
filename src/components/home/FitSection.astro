@@ -1,0 +1,40 @@
+---
+// Who this is for: Shanda's portrait beside the case for a small roster.
+import { Picture } from 'astro:assets';
+import RouteSection from '../RouteSection.astro';
+import founderPhoto from '../../assets/images/founder.jpg';
+---
+<RouteSection stop="Who this is for" class="fit">
+  <div class="fit__layout">
+    <figure class="fit__portrait">
+      <Picture
+        class="fit__photo"
+        src={founderPhoto}
+        alt="Shanda Hurst, founder of Digital Link Studio"
+        formats={['avif', 'webp']}
+        widths={[360, 540, 688]}
+        sizes="(min-width: 64rem) 24rem, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="fit__caption">Shanda Hurst, founder. Since 2018.</figcaption>
+    </figure>
+
+    <div class="fit__text">
+      <h2 class="section-heading__title">A handful of clients. On purpose.</h2>
+      <p>
+        Real partnership means sitting in the room through the wins and the mistakes, and that can't be
+        spread across twenty accounts. So the roster stays small.
+      </p>
+      <p>
+        This tends to fit when you've already proven you can scale and are stalled somewhere past that first win.
+        When there's real money going out across vendors and channels without a clear read on what's working.
+        When you want senior capability around the table before you're ready to build the whole department in house.
+      </p>
+      <p>
+        It isn't a fit when the goal is as much output as possible for as little as possible.
+        That's an agency relationship, and there are good ones.
+      </p>
+    </div>
+  </div>
+</RouteSection>

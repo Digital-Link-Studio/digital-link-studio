@@ -1,0 +1,33 @@
+---
+// The team. Everyone without a photo shows their initials until a photo is provided.
+// Bios other than Shanda's are DRAFTS (see src/data/team.ts).
+import { Picture } from 'astro:assets';
+import RouteSection from '../RouteSection.astro';
+import { team, initials } from '../../data/team';
+---
+<RouteSection stop="The team behind your roadmap" tone="stone">
+  <header class="section-heading">
+    <h2 class="section-heading__title">One partner in the room. A trained team in every lane.</h2>
+    <p class="section-heading__intro">
+      You are never handed off to strangers. Every specialist works inside the same system, process and quality
+      standards, and every level draws from the same team. Higher levels simply put more of their time on your roadmap.
+    </p>
+  </header>
+
+  <ul class="team-list">
+    {team.map((member) => (
+      <li class:list={['team-member', { 'team-member--lead': member.lead }]}>
+        {member.photo ? (
+          <Picture class="team-member__photo" src={member.photo} alt="" formats={['avif', 'webp']} widths={[80, 160]} sizes="80px" width={80} height={80} loading="lazy" decoding="async" />
+        ) : (
+          <span class="team-member__photo team-member__photo--placeholder" aria-hidden="true">{initials(member.name)}</span>
+        )}
+        <div class="team-member__identity">
+          <h3 class="team-member__name">{member.name}</h3>
+          <p class="team-member__role">{member.role}</p>
+        </div>
+        <p class="team-member__bio">{member.bio}</p>
+      </li>
+    ))}
+  </ul>
+</RouteSection>

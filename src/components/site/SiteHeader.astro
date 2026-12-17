@@ -1,0 +1,89 @@
+---
+// Site header: brand, primary navigation, Human / Agent switch and the main call to action.
+//
+// Navigation pattern (Modern Web Guidance, "navbar"):
+//   - One <nav> with one list of links at every screen size.
+//   - When the links do not fit on one row, the list is a native popover opened by
+//     the Menu button. When they fit, the script adds .is-wide and the same list
+//     shows inline. The script measures the row, so there is no fixed breakpoint.
+//   - Without JavaScript, the Menu button still opens the list (popovers need no script).
+//   - "How we help" is a disclosure inside the menu, and a dropdown popover when wide.
+import BrandMark from '../BrandMark.astro';
+import ViewSwitch from './ViewSwitch.astro';
+import { CTA_LABEL, BOOKING_URL, pages, servicePages, type PageKey } from '../../data/site';
+import headerScript from '../../scripts/site-header.js?raw';
+
+interface Props {
+  current: PageKey;
+  /** Where the call to action goes. The homepage points it at its own offer section. */
+  ctaHref?: string;
+}
+
+const { current, ctaHref = BOOKING_URL } = Astro.props;
+
+/** aria-current marks the link for the page being viewed */
+const currentFor = (key: PageKey) => (key === current ? 'page' : undefined);
+const isServicePage = servicePages.some((page) => page.key === current);
+---
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href={pages.home.href}>
+      <BrandMark class="brand__mark" />
+      <span class="brand__name">Digital Link Studio</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <button class="site-nav__menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <span class="site-nav__menu-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+
+      <ul class="site-nav__list" id="site-menu" popover="auto">
+        <li>
+          <a class="site-nav__link" href={pages.home.href} aria-current={currentFor('home')}>Home</a>
+        </li>
+
+        <li class="site-nav__group">
+          <button
+            class:list={['site-nav__link', 'site-nav__group-button', { 'is-current-section': isServicePage }]}
+            type="button"
+            aria-expanded="false"
+            aria-controls="services-menu"
+            popovertarget="services-menu"
+          >
+            How we help
+            <span class="site-nav__chevron" aria-hidden="true"></span>
+          </button>
+          <!-- No popover attribute here: the script adds it only in the wide layout -->
+          <ul class="site-nav__submenu" id="services-menu">
+            {servicePages.map((page) => (
+              <li>
+                <a class="site-nav__sublink" href={page.href} aria-current={currentFor(page.key)}>{page.navLabel}</a>
+              </li>
+            ))}
+          </ul>
+        </li>
+
+        <li>
+          <a class="site-nav__link" href={pages.contact.href} aria-current={currentFor('contact')}>Contact</a>
+        </li>
+
+        <!-- Shown only inside the narrow menu; the wide header has its own switch and button -->
+        <li class="site-nav__menu-switch">
+          <ViewSwitch current={current} />
+        </li>
+        <li class="site-nav__menu-cta">
+          <a class="button button--primary" href={ctaHref}>{CTA_LABEL}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Wide layout only; in the narrow layout the same switch sits inside the menu -->
+    <ViewSwitch current={current} class="site-header__view-switch" />
+
+    <a class="button button--primary site-header__cta" href={ctaHref}>{CTA_LABEL}</a>
+  </div>
+</header>
+
+<!-- Runs straight after the header markup so the right layout is chosen before the first paint -->
+<script is:inline set:html={headerScript}></script>

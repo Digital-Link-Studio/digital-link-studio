@@ -1,0 +1,23 @@
+---
+// Capabilities: what the roadmap can call for. A plain two column list, no icons.
+import RouteSection from '../RouteSection.astro';
+import { capabilities } from '../../data/home';
+---
+<RouteSection stop="Capabilities" tone="stone">
+  <header class="section-heading">
+    <h2 class="section-heading__title">Strategy That Actually Gets Built</h2>
+    <p class="section-heading__intro">
+      The roadmap determines what we tackle, not a predetermined list of deliverables. Depending on where
+      the biggest opportunities are, that can mean building or optimizing any of the following.
+    </p>
+  </header>
+
+  <ul class="capability-list">
+    {capabilities.map((capability) => (
+      <li class="capability">
+        <h3 class="capability__title">{capability.title}</h3>
+        <p class="capability__text">{capability.text}</p>
+      </li>
+    ))}
+  </ul>
+</RouteSection>

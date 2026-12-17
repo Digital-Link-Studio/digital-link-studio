@@ -1,0 +1,46 @@
+---
+// Site footer: brand and tagline, every page, the main call to action,
+// and the entry points for AI agents.
+import BrandMark from '../BrandMark.astro';
+import ViewSwitch from './ViewSwitch.astro';
+import { CTA_LABEL, SITE_TAGLINE, footerPages, pages, type PageKey } from '../../data/site';
+
+interface Props {
+  current: PageKey;
+  ctaHref: string;
+}
+
+const { current, ctaHref } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-footer__main container">
+    <div class="site-footer__brand">
+      <a class="brand brand--on-dark" href={pages.home.href}>
+        <BrandMark class="brand__mark" />
+        <span class="brand__name">Digital Link Studio</span>
+      </a>
+      <p class="site-footer__tagline">{SITE_TAGLINE}</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul class="site-footer__links">
+        {footerPages.map((page) => (
+          <li>
+            <a href={page.href} aria-current={page.key === current ? 'page' : undefined}>{page.navLabel}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="button button--on-dark site-footer__cta" href={ctaHref}>{CTA_LABEL}</a>
+  </div>
+
+  <div class="container">
+    <div class="site-footer__meta">
+      <p>&copy; {year} Digital Link Studio</p>
+      <ViewSwitch current={current} class="view-switch--on-dark" />
+      <p><a href="/llms.txt">Site guide for AI agents</a></p>
+    </div>
+  </div>
+</footer>

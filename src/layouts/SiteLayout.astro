@@ -1,50 +1,48 @@
 ---
-// New site design. Pages move to this layout one at a time; pages not yet
-// redesigned keep using BaseLayout.astro.
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+// The page shell for the new design. Pages move to this layout one at a time;
+// pages not yet redesigned keep using BaseLayout.astro.
+//
+// Provides: <head> metadata (SeoHead), the self-hosted font, the skip link,
+// header, <main> landmark and footer. A page supplies only its sections.
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import { BOOKING_URL, type PageKey } from '../data/site';
 import '../styles/site.css';
 
 interface Props {
-  /** Which page this is, for aria-current in the navigation */
-  current: PageKey;
+  /** Which page this is: drives the canonical URL, navigation state and structured data */
+  page: PageKey;
   title: string;
   description: string;
-  ogTitle: string;
-  ogDescription: string;
-  /** Where the "Book a Live Growth Snapshot" buttons go. Defaults to the booking page. */
+  ogTitle?: string;
+  ogDescription?: string;
+  /** Where "Book a Live Growth Snapshot" in the header and footer goes. Defaults to the booking page. */
   ctaHref?: string;
 }
 
-const { current, title, description, ogTitle, ogDescription, ctaHref = BOOKING_URL } = Astro.props;
+const { page, title, description, ogTitle, ogDescription, ctaHref = BOOKING_URL } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <meta name="description" content={description}>
 
-  <!-- Open Graph (link previews on social and messaging apps) -->
-  <meta property="og:title" content={ogTitle}>
-  <meta property="og:description" content={ogDescription}>
-  <meta property="og:type" content="website">
+  <!-- Start the font download early: it styles the hero headline, which is the largest element on screen -->
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
-
-  <script src="../scripts/main.js"></script>
+  <SeoHead page={page} title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} />
 </head>
 <body class="site">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <Header current={current} ctaHref={ctaHref} />
+  <SiteHeader current={page} ctaHref={ctaHref} />
 
-  <slot />
+  <main id="main-content">
+    <slot />
+  </main>
 
-  <Footer current={current} ctaHref={ctaHref} />
+  <SiteFooter current={page} ctaHref={ctaHref} />
 </body>
 </html>

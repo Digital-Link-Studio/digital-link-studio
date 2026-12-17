@@ -1,14 +1,20 @@
-// Team shown on the homepage (and later the About page).
-// Bios for everyone except Shanda are DRAFTS awaiting Shanda's approval.
+// Team shown on the homepage (and later the About page). Also used for the
+// Person entries in the structured data.
+//
+// DRAFT: bios for everyone except Shanda await Shanda's approval.
 // Keep bios to what each person does. Do not add credentials, years or results
 // until they are confirmed.
+
+import type { ImageMetadata } from 'astro';
+import founderPhoto from '../assets/images/founder.jpg';
 
 export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  /** Path under public/. Leave out to show a placeholder until a photo is provided. */
-  photo?: string;
+  /** Import from src/assets/images. Leave out to show initials until a photo is provided. */
+  photo?: ImageMetadata;
+  /** The person who leads every engagement */
   lead?: boolean;
 }
 
@@ -17,7 +23,7 @@ export const team: TeamMember[] = [
     name: 'Shanda Hurst',
     role: 'Founder and Principal Strategist',
     bio: "Owns your roadmap, priorities and every build critical decision, and directs and reviews the team's work.",
-    photo: 'assets/images/founder.jpg',
+    photo: founderPhoto,
     lead: true,
   },
   {
@@ -42,6 +48,7 @@ export const team: TeamMember[] = [
   },
 ];
 
+/** "Amandeep Singh" → "AS", for the photo placeholder */
 export const initials = (name: string) =>
   name
     .split(/\s+/)

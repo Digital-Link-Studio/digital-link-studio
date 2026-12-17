@@ -1,0 +1,58 @@
+---
+// Everything in <head> that describes the page to search engines, social
+// previews, AI agents and browsers. Used by both layouts so every page gets
+// the same, complete set.
+import {
+  SITE_NAME,
+  pages,
+  absoluteUrl,
+  markdownHref,
+  type PageKey,
+} from '../data/site';
+import { structuredData } from '../data/schema';
+
+interface Props {
+  page: PageKey;
+  /** The <title>: what the page offers first, then the brand */
+  title: string;
+  /** Search result summary. Aim for 120 to 160 characters. */
+  description: string;
+  /** Social preview title and text, when they should differ from the above */
+  ogTitle?: string;
+  ogDescription?: string;
+}
+
+const { page, title, description, ogTitle = title, ogDescription = description } = Astro.props;
+
+const canonical = absoluteUrl(pages[page].href);
+const socialImage = absoluteUrl('assets/brand/og-image.png');
+---
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- Icons and browser colour -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+
+<!-- The same page as Markdown, for AI agents (see public/llms.txt) -->
+<link rel="alternate" type="text/markdown" href={markdownHref(pages[page].href)} title="Markdown version of this page for AI agents">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+<!-- Link previews on social and messaging apps -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE_NAME}>
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:image" content={socialImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`${SITE_NAME}: ${ogDescription}`}>
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Structured data: who we are, what this page is, and what we offer -->
+<script type="application/ld+json" set:html={structuredData(page, title, description)} />

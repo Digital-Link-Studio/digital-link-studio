@@ -1,0 +1,37 @@
+---
+// Client logos. Each logo gets a height that evens out its visual weight:
+// wide, short wordmarks get less height than compact ones, so no logo shouts.
+import { Picture } from 'astro:assets';
+import RouteSection from '../RouteSection.astro';
+import { clientLogos } from '../../data/home';
+
+/** Display height in rem for a logo of the given aspect ratio (width ÷ height) */
+const logoHeight = (aspect: number) => 1.5 * Math.sqrt(4.8 / aspect);
+
+const logos = clientLogos.map((logo) => {
+  const aspect = logo.image.width / logo.image.height;
+  const height = logoHeight(aspect);
+  const widthPx = Math.round(height * 16 * aspect);
+  return { ...logo, height, widthPx, heightPx: Math.round(height * 16) };
+});
+---
+<RouteSection stop="12+ years of experience" stopTag="h2" class="client-logos">
+  <ul class="client-logos__list">
+    {logos.map((logo) => (
+      <li class="client-logos__item" style={`--logo-height: ${logo.height.toFixed(2)}rem`}>
+        <Picture
+          class="client-logos__image"
+          src={logo.image}
+          alt={logo.name}
+          formats={['avif', 'webp']}
+          widths={[logo.widthPx, logo.widthPx * 2]}
+          sizes={`${logo.widthPx}px`}
+          width={logo.widthPx}
+          height={logo.heightPx}
+          loading="lazy"
+          decoding="async"
+        />
+      </li>
+    ))}
+  </ul>
+</RouteSection>
