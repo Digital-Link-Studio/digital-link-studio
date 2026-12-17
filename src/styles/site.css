@@ -18,7 +18,7 @@
      6.  Buttons
      7.  Brand
      8.  Site header and navigation
-     9.  Human / Agent switch
+     9.  Human / Machine toggle (styles live in ViewToggle.astro)
      10. Homepage sections
      11. Site footer
      12. User preferences: reduced motion, forced colours, print
@@ -552,21 +552,14 @@
   width: 100%;
 }
 
-/* The row switch and button only appear in the wide layout */
-.site-header:not(.is-wide) .site-header__view-switch,
+/* The row button only appears in the wide layout */
 .site-header:not(.is-wide) .site-header__cta {
   display: none;
-}
-
-.site-header:not(.is-wide) .site-nav__list > .site-nav__menu-switch {
-  padding-block-start: 1.25rem;
-  border: 0;
 }
 
 /* ---- Inline list (wide layout) ---------------------------------------- */
 
 .site-header.is-wide .site-nav__menu-button,
-.site-header.is-wide .site-nav__menu-switch,
 .site-header.is-wide .site-nav__menu-cta {
   display: none;
 }
@@ -682,7 +675,6 @@
   }
 
   .site-nav__menu-button,
-  .site-nav__menu-switch,
   .site-header__cta {
     display: none;
   }
@@ -704,51 +696,10 @@
 
 
 /* ==========================================================================
-   9. Human / Agent switch
-   Two links: this page, and the same content as Markdown for AI agents.
+   9. Human / Machine toggle
+   Lives with its component, src/components/ViewToggle.astro, because the
+   pages in the previous design use it too.
    ========================================================================== */
-
-.view-switch {
-  display: inline-flex;
-  padding: 0.2rem;
-  font-size: 0.875rem;
-  font-weight: 650;
-  border: 1px solid var(--color-ink-soft);
-  border-radius: var(--radius-small);
-}
-
-.view-switch__option {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  padding-inline: 0.65rem;
-  color: var(--color-ink);
-  text-decoration: none;
-  border-radius: 0.25rem;
-}
-
-.view-switch__option:hover {
-  color: var(--color-route);
-}
-
-/* The version being viewed */
-.view-switch__option[aria-current="page"] {
-  color: var(--color-on-dark);
-  background: var(--color-ink);
-}
-
-.view-switch--on-dark {
-  border-color: var(--color-on-dark-soft);
-}
-
-.view-switch--on-dark .view-switch__option {
-  color: var(--color-on-dark);
-}
-
-.view-switch--on-dark .view-switch__option[aria-current="page"] {
-  color: var(--color-ink);
-  background: var(--color-on-dark);
-}
 
 
 /* ==========================================================================
@@ -1594,7 +1545,14 @@
   color: var(--color-on-dark-soft);
 }
 
-/* Keeps the small footer link a comfortable target (WCAG 2.5.8, 24 by 24 px) */
+/* The agent file links sit side by side */
+.site-footer__agent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* Keeps the small footer links a comfortable target (WCAG 2.5.8, 24 by 24 px) */
 .site-footer__meta p > a {
   display: inline-flex;
   align-items: center;
@@ -1637,11 +1595,6 @@
 @media (forced-colors: active) {
   .site :focus-visible {
     outline-color: Highlight;
-  }
-
-  .view-switch__option[aria-current="page"] {
-    text-decoration: underline 2px;
-    text-underline-offset: 0.3em;
   }
 
   /* The route line and list markers are drawn with backgrounds, which forced

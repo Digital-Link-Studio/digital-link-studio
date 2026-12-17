@@ -1,0 +1,237 @@
+---
+// Human / Machine toggle, modelled on cloudflare.com/connect.
+//
+// A pill fixed to the bottom of the screen switches the page between:
+//   Human    the designed page.
+//   Machine  the same page as plain Markdown, which is what AI agents read.
+// The address stays the same, and the choice is remembered on later pages.
+//
+// How it works:
+//   - The Markdown files are written by scripts/build-agent-files.mjs during
+//     `npm run build`. src/scripts/view-toggle.js fetches the one for this page.
+//   - The two options are native radio buttons, so arrow keys, Tab and screen
+//     readers work without any ARIA.
+//   - ViewToggleEarly.astro (in <head>) applies a remembered "Machine" choice
+//     before the first paint, so the designed page does not flash first.
+//   - Without JavaScript the pill stays hidden. Agents still find the Markdown
+//     through <link rel="alternate">, llms.txt and the footer link.
+//
+// Used by both layouts, so its styles are self-contained here.
+import { pages, markdownHref, type PageKey } from '../data/site';
+
+interface Props {
+  current: PageKey;
+}
+
+const { current } = Astro.props;
+const markdownPath = `/${markdownHref(pages[current].href)}`;
+---
+<fieldset class="view-toggle" data-markdown={markdownPath} hidden>
+  <legend class="view-toggle__legend">Show this page for</legend>
+  <label class="view-toggle__option">
+    <input class="view-toggle__input" type="radio" name="page-view" value="human" checked>
+    <span class="view-toggle__dot" aria-hidden="true"></span>
+    Human
+  </label>
+  <label class="view-toggle__option">
+    <input class="view-toggle__input" type="radio" name="page-view" value="machine">
+    <span class="view-toggle__dot" aria-hidden="true"></span>
+    Machine
+  </label>
+</fieldset>
+
+<!-- Machine view: filled with this page's Markdown when "Machine" is chosen -->
+<section class="machine-view" aria-label="Markdown version of this page">
+  <p class="machine-view__source">
+    <a href={markdownPath}>{markdownPath.slice(1)}</a>
+    <a href="/llms.txt">llms.txt</a>
+  </p>
+  <pre class="machine-view__text">Loading the Markdown version of this page…</pre>
+</section>
+
+<script>
+  import '../scripts/view-toggle.js';
+</script>
+
+<style>
+  /* ---- The pill ------------------------------------------------------- */
+  /* Colours: white text on #16181D (17.9:1), unselected #B9BEC8 (9.9:1),
+     focus ring #A9B3FF (9.0:1 against the pill). */
+
+  .view-toggle {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    z-index: 50;
+    display: flex;
+    gap: 2px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 3px;
+    font: 600 0.8125rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.02em;
+    background: rgb(22 24 29 / 0.94);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+  }
+
+  /* The hidden attribute must win over display: flex until the script is ready */
+  .view-toggle[hidden] {
+    display: none;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .view-toggle {
+      background: rgb(22 24 29 / 0.85);
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  /* Read by screen readers as the group's name; not needed on screen */
+  .view-toggle__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .view-toggle__option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2rem;
+    padding-inline: 0.9rem;
+    color: #b9bec8;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .view-toggle__option:hover {
+    color: #ffffff;
+  }
+
+  /* The radio itself is invisible but still focusable and clickable through its label */
+  .view-toggle__input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .view-toggle__option:has(:checked) {
+    color: #ffffff;
+    background: rgb(255 255 255 / 0.14);
+  }
+
+  .view-toggle__option:has(:focus-visible) {
+    outline: 2px solid #a9b3ff;
+    outline-offset: 2px;
+  }
+
+  .view-toggle__dot {
+    inline-size: 6px;
+    block-size: 6px;
+    background: rgb(255 255 255 / 0.3);
+    border-radius: 50%;
+  }
+
+  .view-toggle__option:has(:checked) .view-toggle__dot {
+    background: #a9b3ff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .view-toggle__option,
+    .view-toggle__dot {
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+  }
+
+  /* Forced colours drop backgrounds: mark the chosen option with a border */
+  @media (forced-colors: active) {
+    .view-toggle {
+      border-color: CanvasText;
+    }
+
+    .view-toggle__option:has(:checked) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  /* ---- Keeping page content clear of the pill ------------------------- */
+
+  /* Keyboard focus scrolled into view stops above the pill, never under it (WCAG 2.4.11) */
+  :global(html) {
+    scroll-padding-block-end: 5rem;
+  }
+
+  /* Room below the footer so the pill never covers its last line */
+  :global(body:has(.view-toggle) .site-footer) {
+    padding-block-end: 4.5rem;
+  }
+
+  /* ---- Machine view ----------------------------------------------------- */
+
+  .machine-view {
+    display: none;
+  }
+
+  /* With "Machine" chosen, everything except the pill and the Markdown is hidden */
+  :global(html[data-view='machine']) {
+    color-scheme: dark;
+    background: #16181d;
+  }
+
+  :global(html[data-view='machine'] body) {
+    background: #16181d;
+  }
+
+  :global(html[data-view='machine'] body > :not(.view-toggle, .machine-view)) {
+    display: none;
+  }
+
+  :global(html[data-view='machine']) .machine-view {
+    display: block;
+    max-inline-size: 84ch;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 2rem) 7rem;
+    color: #e8eaee;
+  }
+
+  .machine-view__source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 2rem;
+    font: 500 0.9375rem/1.4 system-ui, sans-serif;
+  }
+
+  .machine-view__source a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.75rem;
+    color: #b9bec8;
+  }
+
+  .machine-view__source a:hover {
+    color: #ffffff;
+  }
+
+  .machine-view__source a:focus-visible {
+    outline: 2px solid #a9b3ff;
+    outline-offset: 3px;
+  }
+
+  .machine-view__text {
+    margin: 0;
+    font: 0.9375rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

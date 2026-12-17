@@ -1,5 +1,5 @@
 ---
-// Site header: brand, primary navigation, Human / Agent switch and the main call to action.
+// Site header: brand, primary navigation and the main call to action.
 //
 // Navigation pattern (Modern Web Guidance, "navbar"):
 //   - One <nav> with one list of links at every screen size.
@@ -9,7 +9,6 @@
 //   - Without JavaScript, the Menu button still opens the list (popovers need no script).
 //   - "How we help" is a disclosure inside the menu, and a dropdown popover when wide.
 import BrandMark from '../BrandMark.astro';
-import ViewSwitch from './ViewSwitch.astro';
 import { CTA_LABEL, BOOKING_URL, pages, servicePages, type PageKey } from '../../data/site';
 import headerScript from '../../scripts/site-header.js?raw';
 
@@ -68,18 +67,12 @@ const isServicePage = servicePages.some((page) => page.key === current);
           <a class="site-nav__link" href={pages.contact.href} aria-current={currentFor('contact')}>Contact</a>
         </li>
 
-        <!-- Shown only inside the narrow menu; the wide header has its own switch and button -->
-        <li class="site-nav__menu-switch">
-          <ViewSwitch current={current} />
-        </li>
+        <!-- Shown only inside the narrow menu; the wide header has its own button -->
         <li class="site-nav__menu-cta">
           <a class="button button--primary" href={ctaHref}>{CTA_LABEL}</a>
         </li>
       </ul>
     </nav>
-
-    <!-- Wide layout only; in the narrow layout the same switch sits inside the menu -->
-    <ViewSwitch current={current} class="site-header__view-switch" />
 
     <a class="button button--primary site-header__cta" href={ctaHref}>{CTA_LABEL}</a>
   </div>

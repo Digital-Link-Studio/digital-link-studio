@@ -2,8 +2,7 @@
 // Site footer: brand and tagline, every page, the main call to action,
 // and the entry points for AI agents.
 import BrandMark from '../BrandMark.astro';
-import ViewSwitch from './ViewSwitch.astro';
-import { CTA_LABEL, SITE_TAGLINE, footerPages, pages, type PageKey } from '../../data/site';
+import { CTA_LABEL, SITE_TAGLINE, footerPages, markdownHref, pages, type PageKey } from '../../data/site';
 
 interface Props {
   current: PageKey;
@@ -39,8 +38,11 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="site-footer__meta">
       <p>&copy; {year} Digital Link Studio</p>
-      <ViewSwitch current={current} class="view-switch--on-dark" />
-      <p><a href="/llms.txt">Site guide for AI agents</a></p>
+      <!-- Plain links to the agent files, so they work without JavaScript too -->
+      <p class="site-footer__agent-links">
+        <a href={`/${markdownHref(pages[current].href)}`} type="text/markdown">This page in Markdown</a>
+        <a href="/llms.txt">Site guide for AI agents</a>
+      </p>
     </div>
   </div>
 </footer>

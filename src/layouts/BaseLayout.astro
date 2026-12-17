@@ -4,6 +4,8 @@
 import SeoHead from '../components/SeoHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ViewToggle from '../components/ViewToggle.astro';
+import ViewToggleEarly from '../components/ViewToggleEarly.astro';
 import { BOOKING_URL, type PageKey } from '../data/site';
 import '../styles/styles.css';
 
@@ -25,6 +27,7 @@ const { current, title, description, ogTitle, ogDescription, ctaHref = BOOKING_U
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <ViewToggleEarly />
   <SeoHead page={current} title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,5 +46,8 @@ const { current, title, description, ogTitle, ogDescription, ctaHref = BOOKING_U
 
   <!-- ===== Footer ===== -->
   <Footer current={current} ctaHref={ctaHref} />
+
+  <!-- ===== Human / Machine toggle ===== -->
+  <ViewToggle current={current} />
 </body>
 </html>

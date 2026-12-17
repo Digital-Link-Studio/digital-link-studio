@@ -1,4 +1,4 @@
-// Builds the "Agent" versions of the site, after `astro build`.
+// Builds the Machine (Markdown) versions of the site, after `astro build`.
 //
 // For every page in dist/ it writes a Markdown twin next to it
 // (growth-audit.html → growth-audit.md), made from the page's <main> content.

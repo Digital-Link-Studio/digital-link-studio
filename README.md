@@ -16,7 +16,8 @@ src/components/
   SeoHead.astro            Title, description, canonical, social cards, JSON-LD (both layouts)
   RouteSection.astro       A homepage section: one stop on "the route" (see site.css)
   BrandMark.astro          The two-link logo mark, as inline SVG
-  site/                    New header, footer and the Human / Agent switch
+  ViewToggle.astro         The floating Human / Machine toggle (both designs)
+  site/                    New header and footer
   home/                    One component per homepage section, in page order
   Header.astro, Footer.astro   Previous design
 src/data/
@@ -35,12 +36,14 @@ public/                    Files copied as they are: favicon, fonts, share image
 scripts/build-agent-files.mjs  Writes the Markdown pages and llms.txt after the build
 ```
 
-## Human and Agent versions
+## Human and Machine views
 
-Every page has two versions, linked by the "Human / Agent" switch in the header and footer:
+A small toggle floats at the bottom of every page, like the one on cloudflare.com/connect:
 
 - **Human**: the page itself.
-- **Agent**: the same content as Markdown (`growth-audit.html` → `growth-audit.md`), for AI assistants.
+- **Machine**: the same page shown as the Markdown AI assistants read (`growth-audit.html` → `growth-audit.md`). The address does not change, and the choice is remembered on later pages.
+
+The toggle needs JavaScript (`src/scripts/view-toggle.js`); without it the toggle stays hidden and the footer links to the Markdown file instead.
 
 `npm run build` creates the Markdown files from the built pages, so they never drift from what people see. It also writes `llms.txt` (an index of the site for AI agents, see [llmstxt.org](https://llmstxt.org)) and `llms-full.txt` (every page in one file). Each page's `<head>` links its Markdown version with `<link rel="alternate" type="text/markdown">`.
 

@@ -7,6 +7,8 @@
 import SeoHead from '../components/SeoHead.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
+import ViewToggle from '../components/ViewToggle.astro';
+import ViewToggleEarly from '../components/ViewToggleEarly.astro';
 import { BOOKING_URL, type PageKey } from '../data/site';
 import '../styles/site.css';
 
@@ -32,6 +34,8 @@ const { page, title, description, ogTitle, ogDescription, ctaHref = BOOKING_URL 
   <!-- Start the font download early: it styles the hero headline, which is the largest element on screen -->
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
+  <ViewToggleEarly />
+
   <SeoHead page={page} title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} />
 </head>
 <body class="site">
@@ -44,5 +48,7 @@ const { page, title, description, ogTitle, ogDescription, ctaHref = BOOKING_URL 
   </main>
 
   <SiteFooter current={page} ctaHref={ctaHref} />
+
+  <ViewToggle current={page} />
 </body>
 </html>
