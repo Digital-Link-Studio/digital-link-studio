@@ -45,7 +45,7 @@ Standing instructions for anyone working on this project, including AI coding as
 
 ## Change management
 
-- The default branch is currently `claude/determined-ptolemy-oigpdw`. Do not rename branches or change the default branch without the owner's explicit instruction.
+- The default branch is `main` (it replaced `claude/determined-ptolemy-oigpdw` on 2026-12-17). A merge into `main` deploys the Cloudflare Worker. Do not rename branches or change the default branch without the owner's explicit instruction.
 - Direct commits and merges into the default branch are allowed for changes to existing pages. If the environment requires a session branch, work there and merge completed work into the default branch without asking which branch to use. New pages follow the workflow below instead.
 - Keep commits focused and preserve existing work.
 - Never commit secrets or credentials.

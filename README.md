@@ -92,7 +92,7 @@ The site runs on a Cloudflare Worker named `digital-link-studio` that serves the
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
-- A merge into the default branch deploys the live version. Other branches get a preview address.
+- A merge into `main` deploys the live version. Other branches get a preview address.
 
 Preview address: https://digital-link-studio.digital-link-studio.workers.dev. The `digitallink.studio` domain is added to the Worker when the site goes live.
 
