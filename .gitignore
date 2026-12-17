@@ -17,3 +17,6 @@ npm-debug.log*
 
 # Cloudflare Wrangler local state
 .wrangler/
+
+# Brand working files and logo explorations (kept out of git)
+project-assets/
