@@ -1,0 +1,32 @@
+---
+import { CTA_LABEL, footerPages, type PageKey } from '../data/site';
+
+interface Props {
+  current: PageKey;
+  ctaHref: string;
+}
+
+const { current, ctaHref } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="index.html">Digital Link Studio</a>
+        <p class="site-footer__tagline">Product owner thinking. CMO leadership. Real growth, owned end to end.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer">
+        <ul>
+          {footerPages.map((p) => (
+            <li><a href={p.href} aria-current={p.key === current ? 'page' : undefined}>{p.navLabel}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary btn--small" href={ctaHref}>{CTA_LABEL}</a>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>&copy; {year} Digital Link Studio</p>
+    </div>
+  </footer>

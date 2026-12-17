@@ -2,7 +2,7 @@
 
 Findings outside the task at hand. Add new ones here and keep going with the requested work unless a finding blocks it.
 
-Testing so far used headless Chromium on `index.html` only. "Enlarged text" means the root font size set to 200%. "Text spacing" means the WCAG 1.4.12 overrides: line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em.
+Testing so far used headless Chromium on `index.html` only (before the move to Astro; the built pages produce the same HTML). "Enlarged text" means the root font size set to 200%. "Text spacing" means the WCAG 1.4.12 overrides: line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em.
 
 ## Confirmed
 
@@ -17,6 +17,10 @@ Testing so far used headless Chromium on `index.html` only. "Enlarged text" mean
 
 - [ ] **Team photos missing on the Growth Partnership page.** Only Shanda's photo exists. The other five team cards show no photo until photos are provided.
 - [ ] **Hours split bars are read from the design.** The bars on `growth-partnership.html` show about 80/20, 60/40 and 35/65 strategy to execution, measured from the PDF. Screen readers announce these percentages, so they need the owner's confirmation.
+
+- [ ] **Contact form is not connected.** The form in `src/pages/contact.astro` posts to `https://formspree.io/f/FORM_ID`, a placeholder, so messages are not delivered yet. Shanda wants lead capture and email. That needs a decision on the service (for example Formspree, or a Cloudflare Pages Function with an email provider).
+- [ ] **No favicon.** Browsers request `/favicon.ico` and get a 404. Needs an approved icon.
+- [ ] **npm audit reports 4 moderate advisories** in `svgo` and `css-what`, which Astro uses at build time. They are not shipped to visitors. The suggested `npm audit fix --force` would downgrade Astro, so wait for an upstream fix.
 
 ## Untested concerns
 

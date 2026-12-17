@@ -1,0 +1,50 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BOOKING_URL, type PageKey } from '../data/site';
+import '../styles/styles.css';
+
+interface Props {
+  /** Which page this is, for aria-current in the navigation */
+  current: PageKey;
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  /** Where the "Book a Live Growth Snapshot" buttons go. Defaults to the booking page. */
+  ctaHref?: string;
+}
+
+const { current, title, description, ogTitle, ogDescription, ctaHref = BOOKING_URL } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+
+  <!-- Open Graph (link previews on social and messaging apps) -->
+  <meta property="og:title" content={ogTitle}>
+  <meta property="og:description" content={ogDescription}>
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="../scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <Header current={current} ctaHref={ctaHref} />
+
+  <slot />
+
+  <!-- ===== Footer ===== -->
+  <Footer current={current} ctaHref={ctaHref} />
+</body>
+</html>

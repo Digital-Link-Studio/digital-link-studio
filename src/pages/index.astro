@@ -1,62 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digital Link Studio | Growth Strategy and Execution, Owned by One Team</title>
-  <meta name="description" content="Product owner thinking. CMO leadership. Real growth, owned end to end. One team owns your strategy, execution, and roadmap.">
-
-  <!-- Open Graph (link previews on social and messaging apps) -->
-  <meta property="og:title" content="Digital Link Studio">
-  <meta property="og:description" content="Everyone is winning attribution. You are not winning growth.">
-  <meta property="og:type" content="website">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- ===== Header ===== -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-
-      <a class="logo" href="index.html">Digital Link Studio</a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
-          <li class="site-nav__item">
-            <button class="site-nav__link site-nav__trigger" type="button" aria-controls="nav-how-we-help">
-              How we help
-              <svg class="site-nav__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M4 6 L8 10 L12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <ul class="site-nav__sub" id="nav-how-we-help">
-              <li><a class="site-nav__sublink" href="growth-snapshot.html">Live Growth Snapshot</a></li>
-              <li><a class="site-nav__sublink" href="growth-audit.html">Growth Audit &amp; Roadmap</a></li>
-              <li><a class="site-nav__sublink" href="growth-programs.html">Projects &amp; Growth Programs</a></li>
-              <li><a class="site-nav__sublink" href="growth-partnership.html">Ongoing Growth Partnership</a></li>
-            </ul>
-          </li>
-          <li><a class="site-nav__link" href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <a class="btn btn--primary btn--small site-header__cta" href="#growth-snapshot">Book a Live Growth Snapshot</a>
-    </div>
-  </header>
-
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  current="home"
+  title={"Digital Link Studio | Growth Strategy and Execution, Owned by One Team"}
+  description={"Product owner thinking. CMO leadership. Real growth, owned end to end. One team owns your strategy, execution, and roadmap."}
+  ogTitle={"Digital Link Studio"}
+  ogDescription={"Everyone is winning attribution. You are not winning growth."}
+  ctaHref="#growth-snapshot"
+>
   <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero" aria-labelledby="hero-title">
@@ -628,31 +580,4 @@
       </div>
     </section>
   </main>
-
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <div class="site-footer__brand">
-        <a class="logo" href="index.html">Digital Link Studio</a>
-        <p class="site-footer__tagline">Product owner thinking. CMO leadership. Real growth, owned end to end.</p>
-      </div>
-
-      <nav class="site-footer__nav" aria-label="Footer">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="growth-snapshot.html">Live Growth Snapshot</a></li>
-          <li><a href="growth-audit.html">Growth Audit &amp; Roadmap</a></li>
-          <li><a href="growth-programs.html">Projects &amp; Growth Programs</a></li>
-          <li><a href="growth-partnership.html">Ongoing Growth Partnership</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <a class="btn btn--primary btn--small" href="#growth-snapshot">Book a Live Growth Snapshot</a>
-    </div>
-    <div class="container site-footer__bottom">
-      <p>&copy; 2026 Digital Link Studio</p>
-    </div>
-  </footer>
-</body>
-</html>
+</BaseLayout>
