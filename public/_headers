@@ -1,4 +1,4 @@
-# Response headers for Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+# Response headers, applied by the Cloudflare Worker serving the site (https://developers.cloudflare.com/workers/static-assets/headers/).
 # Used only when the site is deployed there; local preview ignores this file.
 
 # Agent (Markdown) versions of each page: served as Markdown, kept out of search

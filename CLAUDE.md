@@ -5,7 +5,7 @@ Standing instructions for anyone working on this project, including AI coding as
 ## Project
 
 - This is the Digital Link Studio marketing website.
-- The site is built with Astro as a static site. The owner chose Astro so the site can be edited in one place and hosted on Cloudflare Pages. See `README.md` for the file structure and how to run and build it.
+- The site is built with Astro as a static site. The owner chose Astro so the site can be edited in one place and hosted on Cloudflare (a Worker serving static files, see `wrangler.jsonc`). See `README.md` for the file structure and how to run and build it.
 - The homepage uses the new design (`SiteLayout.astro`, `src/components/site/`, `src/components/home/`, `src/styles/site.css`, `src/scripts/site-header.js`). The other pages still use the previous design (`BaseLayout.astro`, `Header.astro`, `Footer.astro`, `styles.css`, `main.js`) until they are moved over.
 - Keep pages as static HTML. Ship no client JavaScript beyond the header script of each design (`site-header.js`, `main.js`) and the toggle script (`view-toggle.js`) unless a feature needs it, and keep core content and navigation working without scripts.
 - Every page has a Machine version, shown by the Human / Machine toggle (`src/components/ViewToggle.astro`): `npm run build` runs `scripts/build-agent-files.mjs`, which writes a Markdown copy of each page plus `llms.txt` and `llms-full.txt`. New pages must be added to `src/data/site.ts` so they get one.

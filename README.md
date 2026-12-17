@@ -88,4 +88,14 @@ npm run preview    # serves the built dist/ folder
 
 ## Hosting
 
-The build output is the `dist/` folder. On Cloudflare Pages use build command `npm run build` and output directory `dist`. `public/_headers` sets the Markdown content type and long caching for hashed files; Cloudflare Pages reads it automatically.
+The site runs on a Cloudflare Worker named `digital-link-studio` that serves the built `dist/` folder as static files (`wrangler.jsonc`). It is connected to this GitHub repo through Workers Builds:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- A merge into the default branch deploys the live version. Other branches get a preview address.
+
+Preview address: https://digital-link-studio.digital-link-studio.workers.dev. The `digitallink.studio` domain is added to the Worker when the site goes live.
+
+Page addresses keep their `.html` ending (`/growth-audit.html`). `public/_redirects` serves `/` from `index.html`.
+
+`public/_headers` sets the Markdown content type and long caching for hashed files; the Worker reads it automatically.

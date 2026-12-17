@@ -1,0 +1,28 @@
+// Cloudflare Worker that serves the built site (dist/) as static files.
+// No server code: every request is answered from the files `npm run build` writes.
+//
+// Deploys happen through Workers Builds, connected to the GitHub repo:
+//   build command:  npm run build
+//   deploy command: npx wrangler deploy
+// Settings reference: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "digital-link-studio",
+  "compatibility_date": "2026-12-17",
+
+  "assets": {
+    "directory": "./dist",
+
+    // Pages are built as files (growth-audit.html) and every link and canonical
+    // URL uses that address, so serve them exactly as named. The default would
+    // redirect them to /growth-audit. public/_redirects serves / as index.html.
+    "html_handling": "none",
+
+    // Unknown addresses get a plain 404 instead of falling back to the homepage
+    "not_found_handling": "none"
+  },
+
+  // Free preview address: https://digital-link-studio.digital-link-studio.workers.dev
+  // The custom domain is added later, when the site goes live
+  "workers_dev": true,
+  "preview_urls": true
+}

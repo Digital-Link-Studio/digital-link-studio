@@ -18,7 +18,7 @@ Testing so far used headless Chromium on `index.html` only (before the move to A
 - [ ] **Team photos missing on the Growth Partnership page.** Only Shanda's photo exists. The other five team cards show no photo until photos are provided.
 - [ ] **Hours split bars are read from the design.** The bars on `growth-partnership.html` show about 80/20, 60/40 and 35/65 strategy to execution, measured from the PDF. Screen readers announce these percentages, so they need the owner's confirmation.
 
-- [ ] **Contact form is not connected.** The form in `src/pages/contact.astro` posts to `https://formspree.io/f/FORM_ID`, a placeholder, so messages are not delivered yet. Shanda wants lead capture and email. That needs a decision on the service (for example Formspree, or a Cloudflare Pages Function with an email provider).
+- [ ] **Contact form is not connected.** The form in `src/pages/contact.astro` posts to `https://formspree.io/f/FORM_ID`, a placeholder, so messages are not delivered yet. Shanda wants lead capture and email. That needs a decision on the service (for example Formspree, or a small Cloudflare Worker route with an email provider).
 - [ ] **Favicon and share image need approval.** `favicon.svg`, `apple-touch-icon.png`, `assets/brand/logo.png` (the two-link mark) and `assets/brand/og-image.png` (1200 by 630, the homepage headline) were made for the redesign. The previous design's pages use them too.
 - [ ] **npm audit reports 4 moderate advisories** in `svgo` and `css-what`, which Astro uses at build time. They are not shipped to visitors. The suggested `npm audit fix --force` would downgrade Astro, so wait for an upstream fix.
 
@@ -30,7 +30,7 @@ The new homepage uses `SiteLayout.astro` and `site.css`. The other pages still u
 - [ ] **Team photos.** Amandeep, Xevran, Karan and Sneha show an initials placeholder until photos are provided.
 - [ ] **Names to confirm.** Surnames come from Slack display names. Karan appears in Slack as Karanbeer Singh; the site uses Karan Singh.
 - [ ] **Founder photo is stored twice.** `src/assets/images/founder.jpg` (optimised by the build) and `public/assets/images/founder.jpg` (used by the old pages). Remove the public copy once every page uses the new design.
-- [ ] **Markdown by content negotiation.** Agents can follow the Markdown alternate link, the footer link or `llms.txt`. Serving Markdown from the page URL itself when a request sends `Accept: text/markdown` would need a Cloudflare Pages Function, which is a hosting change for the owner to decide.
+- [ ] **Markdown by content negotiation.** Agents can follow the Markdown alternate link, the footer link or `llms.txt`. Serving Markdown from the page URL itself when a request sends `Accept: text/markdown` would need a small Worker script in front of the static files, which is a hosting change for the owner to decide.
 - [ ] **WebMCP not added.** It is still an Origin Trial in Chrome. Revisit when it ships.
 - [ ] **Stylesheet is render blocking.** About 1.8s LCP on a throttled mobile trace (Slow 4G, 4x CPU) with CLS 0. Inlining `site.css` would save roughly half a second on first load at the cost of caching between pages. Worth revisiting when the other pages move over.
 
@@ -38,7 +38,7 @@ The new homepage uses `SiteLayout.astro` and `site.css`. The other pages still u
 
 - [ ] **Anchor offsets when the header grows.** `scroll-margin-top` and the hero's minimum height use the fixed `--header-height` (72px mobile, 96px desktop). With enlarged text the real header is taller, so section headings reached by anchor links may land partly under it.
 - [ ] **Which focusable elements sit on ink or peach backgrounds.** The contrast math above is confirmed. Which links or controls are actually affected has not been checked.
-- [ ] **How browsers show the `.md` files opened directly.** Checked in Chrome only. Firefox and Safari may download `.md` files instead of showing them, depending on the `Content-Type` set in `public/_headers`, which only applies on Cloudflare Pages.
+- [ ] **How browsers show the `.md` files opened directly.** Checked in Chrome only. Firefox and Safari may download `.md` files instead of showing them, depending on the `Content-Type` set in `public/_headers`, which only applies on Cloudflare (the local preview ignores it).
 - [ ] **Browsers and devices.** Safari, iOS Safari, Firefox, Edge and Android Chrome have not been tested. Neither have Firefox text-only zoom or Safari text size settings.
 - [ ] **Screen readers.** Not tested.
 - [ ] **Other pages.** `growth-snapshot.html` and `growth-partnership.html` have only been tested in headless Chromium, like the homepage.
