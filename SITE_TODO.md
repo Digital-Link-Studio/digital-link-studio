@@ -22,6 +22,14 @@ Testing so far used headless Chromium on `index.html` only (before the move to A
 - [ ] **No favicon.** Browsers request `/favicon.ico` and get a 404. Needs an approved icon.
 - [ ] **npm audit reports 4 moderate advisories** in `svgo` and `css-what`, which Astro uses at build time. They are not shipped to visitors. The suggested `npm audit fix --force` would downgrade Astro, so wait for an upstream fix.
 
+## Homepage redesign (branch `redesign/homepage`)
+
+The new homepage uses `SiteLayout.astro` and `site.css`. The other pages still use the old design until it is approved. On the new homepage the logo bar is static (no animation) and focus rings meet 3:1 on every background, so the logo bar and focus ring items above apply only to the old pages.
+
+- [ ] **Draft copy needs Shanda's approval.** New text written for the redesign: the hero panel labels "One roadmap" and "Every channel, one system", and the bios for Amandeep Singh, Xevran Ivarra, Karan Singh and Sneha Nagpal in `src/data/team.ts`. All other homepage copy is unchanged.
+- [ ] **Team photos.** Amandeep, Xevran, Karan and Sneha show an initials placeholder until photos are provided.
+- [ ] **Names to confirm.** Surnames come from Slack display names. Karan appears in Slack as Karanbeer Singh; the site uses Karan Singh.
+
 ## Untested concerns
 
 - [ ] **Anchor offsets when the header grows.** `scroll-margin-top` and the hero's minimum height use the fixed `--header-height` (72px mobile, 96px desktop). With enlarged text the real header is taller, so section headings reached by anchor links may land partly under it.

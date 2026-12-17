@@ -1,7 +1,21 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { BOOKING_URL } from '../data/site';
+import { team, initials } from '../data/team';
+
+const logos = [
+  { src: 'instead-of-flowers.png', alt: 'Instead of Flowers', w: 770, h: 160 },
+  { src: 'harry-and-david.png', alt: 'Harry & David', w: 724, h: 158 },
+  { src: 'kineon.png', alt: 'Kineon', w: 793, h: 160 },
+  { src: 'rocky-mountain-atv-mc.png', alt: 'Rocky Mountain ATV MC', w: 763, h: 160 },
+  { src: 'home-of-kandake.png', alt: 'Home of Kandaké', w: 1238, h: 111 },
+  { src: 'motorcycle-superstore.png', alt: 'Motorcycle Superstore', w: 949, h: 160 },
+  { src: 'organifi.png', alt: 'Organifi', w: 517, h: 160 },
+];
+
+const cycle = ['Measure and prioritize', 'Architect and translate', 'Execute', 'Measure, learn, and reprioritize'];
 ---
-<BaseLayout
+<SiteLayout
   current="home"
   title={"Digital Link Studio | Growth Strategy and Execution, Owned by One Team"}
   description={"Product owner thinking. CMO leadership. Real growth, owned end to end. One team owns your strategy, execution, and roadmap."}
@@ -12,66 +26,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <main id="main">
     <!-- ===== Hero ===== -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__card">
-        <!-- Decorative background: soft waves, network lines, link icon -->
-        <svg class="hero__art" viewBox="0 0 1850 950" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="wave-a" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
-              <stop offset="1" stop-color="#E8DFD5" stop-opacity="0.6"/>
-            </linearGradient>
-            <linearGradient id="wave-b" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#EFE7DE" stop-opacity="0.9"/>
-              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2"/>
-            </linearGradient>
-          </defs>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker">Growth compounds when one team owns the strategy, the execution, and the roadmap.</p>
 
-          <!-- Waves -->
-          <path d="M1850 0 V950 H1150 C1350 820 1420 620 1560 470 C1680 340 1760 180 1850 0 Z" fill="url(#wave-a)"/>
-          <path d="M1850 260 V950 H1300 C1450 860 1520 700 1640 620 C1730 560 1800 420 1850 260 Z" fill="url(#wave-b)"/>
-          <path d="M1400 0 C1520 140 1600 220 1720 260 C1790 285 1830 330 1850 380 V0 Z" fill="#FFFFFF" opacity="0.5"/>
-
-          <!-- Network lines -->
-          <g class="hero__art-detail" stroke="#C9AE8E" stroke-width="1" fill="none" opacity="0.55">
-            <path d="M1315 48 L1388 182 L1465 155 L1728 157"/>
-            <path d="M1315 48 L1465 155 L1465 570 L1768 572"/>
-            <path d="M1768 457 L1768 900"/>
-            <path d="M1465 0 V950" opacity="0.4"/>
-            <circle cx="1465" cy="155" r="18" opacity="0.6"/>
-            <path d="M1520 570 C1560 420 1700 340 1800 410 C1840 450 1830 520 1768 572"/>
-          </g>
-
-          <!-- Nodes -->
-          <g class="hero__art-detail" fill="#D4B48C">
-            <circle cx="1315" cy="48" r="6"/>
-            <circle cx="1388" cy="182" r="4"/>
-            <circle cx="1728" cy="157" r="4"/>
-            <circle cx="1768" cy="457" r="6"/>
-            <circle cx="1465" cy="570" r="3"/>
-          </g>
-          <circle class="hero__art-detail" cx="1768" cy="572" r="4" fill="#E89A62"/>
-
-          <!-- Link icon -->
-          <g class="hero__art-detail" transform="translate(1745 840) rotate(-40)" fill="none" stroke-width="9" stroke-linecap="round">
-            <rect x="-48" y="-20" width="58" height="40" rx="20" stroke="#D9C3A5"/>
-            <rect x="-8" y="-20" width="58" height="40" rx="20" stroke="#E89A62"/>
-          </g>
-        </svg>
-
-        <div class="hero__content">
-          <p class="eyebrow">
-            <svg class="eyebrow__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <rect x="1" y="7" width="2" height="8" rx="1"/>
-              <rect x="5" y="3" width="2" height="12" rx="1"/>
-              <rect x="9" y="5" width="2" height="10" rx="1"/>
-              <rect x="13" y="1" width="2" height="14" rx="1"/>
-            </svg>
-            Growth compounds when one team owns the strategy, the execution, and the roadmap.
-          </p>
-
-          <h1 class="hero__title" id="hero-title">
-            Everyone Is Winning Attribution. You Are Not Winning Growth.
-          </h1>
+          <h1 class="hero__title" id="hero-title">Everyone Is Winning Attribution. You Are Not Winning Growth.</h1>
 
           <p class="hero__lead">
             Multiple agencies, different plans, and a team of specialists, all competing for credit instead of outcomes.
@@ -79,90 +38,92 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             your digital experience, lifecycle, and growth programs as one system.
           </p>
 
-          <p class="hero__tagline">Product owner thinking. CMO leadership. Real growth, owned end to end.</p>
-
           <div class="hero__actions">
             <a class="btn btn--primary" href="#growth-snapshot">Book a Live Growth Snapshot</a>
+            <p class="hero__tagline">Product owner thinking. CMO leadership. Real growth, owned end to end.</p>
+          </div>
+        </div>
+
+        <!-- The roadmap panel: the growth cycle and client results, shown as one working board -->
+        <aside class="board" aria-labelledby="board-title">
+          <div class="board__bar">
+            <h2 class="board__title" id="board-title">One roadmap</h2>
+            <span class="board__live">Every channel, one system</span>
           </div>
 
-          <ul class="proof" aria-label="Client results">
-            <li class="proof__item">First profitable quarter <span aria-hidden="true">·</span> <span class="visually-hidden">for</span> Kineon</li>
-            <li class="proof__item">160% revenue per customer <span aria-hidden="true">·</span> <span class="visually-hidden">for</span> Organifi</li>
-            <li class="proof__item">$250K first year <span aria-hidden="true">·</span> <span class="visually-hidden">for</span> Home of Kandaké</li>
+          <ol class="board__cycle" aria-label="The growth cycle">
+            {cycle.map((step, i) => (
+              <li class:list={['board__step', { 'is-done': i < 2, 'is-now': i === 2 }]}>{step}</li>
+            ))}
+          </ol>
+
+          <ul class="board__results" aria-label="Client results">
+            <li class="board__result">
+              <span class="board__metric">First profitable quarter</span>
+              <span class="board__client"><span class="visually-hidden">for </span>Kineon</span>
+            </li>
+            <li class="board__result">
+              <span class="board__metric">160% revenue per customer</span>
+              <span class="board__client"><span class="visually-hidden">for </span>Organifi</span>
+            </li>
+            <li class="board__result">
+              <span class="board__metric">$250K first year</span>
+              <span class="board__client"><span class="visually-hidden">for </span>Home of Kandaké</span>
+            </li>
           </ul>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- ===== Client logo bar ===== -->
-    <section class="logo-bar" aria-labelledby="logo-bar-title">
-      <div class="logo-bar__inner">
-        <h2 class="logo-bar__label" id="logo-bar-title">12+ years of experience</h2>
-
-        <div class="logo-bar__viewport">
-          <!-- The list is repeated once so the scroll loops without a gap.
-               The copy is hidden from screen readers. -->
-          <div class="logo-bar__track">
-            <ul class="logo-bar__list">
-              <li><img src="assets/images/logos/instead-of-flowers.png" alt="Instead of Flowers" width="770" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/harry-and-david.png" alt="Harry &amp; David" width="724" height="158" loading="lazy"></li>
-              <li><img src="assets/images/logos/kineon.png" alt="Kineon" width="793" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/rocky-mountain-atv-mc.png" alt="Rocky Mountain ATV MC" width="763" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/home-of-kandake.png" alt="Home of Kandaké" width="1238" height="111" loading="lazy"></li>
-              <li><img src="assets/images/logos/motorcycle-superstore.png" alt="Motorcycle Superstore" width="949" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/organifi.png" alt="Organifi" width="517" height="160" loading="lazy"></li>
-            </ul>
-            <ul class="logo-bar__list" aria-hidden="true">
-              <li><img src="assets/images/logos/instead-of-flowers.png" alt="" width="770" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/harry-and-david.png" alt="" width="724" height="158" loading="lazy"></li>
-              <li><img src="assets/images/logos/kineon.png" alt="" width="793" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/rocky-mountain-atv-mc.png" alt="" width="763" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/home-of-kandake.png" alt="" width="1238" height="111" loading="lazy"></li>
-              <li><img src="assets/images/logos/motorcycle-superstore.png" alt="" width="949" height="160" loading="lazy"></li>
-              <li><img src="assets/images/logos/organifi.png" alt="" width="517" height="160" loading="lazy"></li>
-            </ul>
-          </div>
-        </div>
+    <!-- ===== Client logos ===== -->
+    <section class="logos" aria-labelledby="logos-title">
+      <div class="wrap logos__inner">
+        <h2 class="logos__label" id="logos-title">12+ years of experience</h2>
+        <ul class="logos__list">
+          {logos.map((l) => (
+            <li><img src={`assets/images/logos/${l.src}`} alt={l.alt} width={l.w} height={l.h} loading="lazy" style={`--logo-h: ${(1.5 * Math.sqrt(4.8 / (l.w / l.h))).toFixed(2)}rem`}></li>
+          ))}
+        </ul>
       </div>
     </section>
 
     <!-- ===== The challenge ===== -->
-    <section class="section challenge" aria-labelledby="challenge-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-label">The Challenge</p>
-          <h2 class="section-title" id="challenge-title">You hired good people. So why does it feel like this?</h2>
-          <p class="section-intro">
+    <section class="band" aria-labelledby="challenge-title">
+      <div class="wrap rail">
+        <header class="rail__head">
+          <p class="rail__label">The Challenge</p>
+          <h2 class="title" id="challenge-title">You hired good people. So why does it feel like this?</h2>
+          <p class="intro">
             You've built something real. Somewhere past that first win it stopped compounding,
             and you can't hold all the pieces alone anymore.
           </p>
         </header>
 
-        <ul class="card-grid">
-          <li class="card">
-            <h3 class="card__title">You're coordinating chaos. Everyone is overwhelmed.</h3>
-            <p class="card__text">
+        <ul class="pains">
+          <li class="pain">
+            <h3 class="pain__title">You're coordinating chaos. Everyone is overwhelmed.</h3>
+            <p>
               Your team is busy and the plan you agreed to six months ago still isn't done.
               New ideas keep getting added on top of it. Nobody can tell you which one actually matters.
             </p>
           </li>
-          <li class="card">
-            <h3 class="card__title">Traffic is fine. Conversion isn't.</h3>
-            <p class="card__text">
+          <li class="pain">
+            <h3 class="pain__title">Traffic is fine. Conversion isn't.</h3>
+            <p>
               The top of the funnel works. People land, look, and leave, and the ones who buy don't come back.
               More traffic doesn't fix it, and it's getting expensive to keep buying.
             </p>
           </li>
-          <li class="card">
-            <h3 class="card__title">One brand, five different stories.</h3>
-            <p class="card__text">
+          <li class="pain">
+            <h3 class="pain__title">One brand, five different stories.</h3>
+            <p>
               Ads, site, email, social, and partners are each working from their own version of why someone
               should buy. No shared customer insight, no agreed differentiators, so every channel writes its own.
             </p>
           </li>
-          <li class="card">
-            <h3 class="card__title">Every launch creates rework.</h3>
-            <p class="card__text">
+          <li class="pain">
+            <h3 class="pain__title">Every launch creates rework.</h3>
+            <p>
               Somebody catches the problem after it ships. The fix costs more than the build did,
               and the launch window is already gone.
             </p>
@@ -172,8 +133,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- ===== The handoff statement ===== -->
-    <section class="section statement" aria-labelledby="statement-title">
-      <div class="container container--narrow">
+    <section class="statement" aria-labelledby="statement-title">
+      <div class="wrap statement__inner">
         <h2 class="statement__title" id="statement-title">
           We build the roadmap, then oversee the handoff so your team can actually build it.
         </h2>
@@ -186,12 +147,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- ===== The process ===== -->
-    <section class="section process" aria-labelledby="process-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-label">The Process</p>
-          <h2 class="section-title" id="process-title">Growth is a cycle, not a project.</h2>
-          <p class="section-intro">
+    <section class="band band--paper" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <header class="rail rail--head-only">
+          <div class="rail__head">
+            <p class="rail__label">The Process</p>
+            <h2 class="title" id="process-title">Growth is a cycle, not a project.</h2>
+          </div>
+          <p class="intro rail__aside">
             We find the highest leverage opportunity, build against it, measure what actually changed,
             and use that to decide what comes next. Then we run it again.
           </p>
@@ -200,47 +163,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <ol class="steps">
           <li class="step">
             <span class="step__number" aria-hidden="true">01</span>
-            <div class="step__body">
-              <h3 class="step__title">Measure and prioritize</h3>
-              <p class="step__text">
-                We start with the whole business, not a list of tactics. P&amp;L, product economics, customer journey,
-                channel and site performance, retention. Then we turn it into a prioritized roadmap with OKRs and success metrics.
-              </p>
-            </div>
+            <h3 class="step__title">Measure and prioritize</h3>
+            <p class="step__text">
+              We start with the whole business, not a list of tactics. P&amp;L, product economics, customer journey,
+              channel and site performance, retention. Then we turn it into a prioritized roadmap with OKRs and success metrics.
+            </p>
             <p class="step__output"><strong>Output</strong> What to solve, in what order, and what it can achieve.</p>
           </li>
           <li class="step">
             <span class="step__number" aria-hidden="true">02</span>
-            <div class="step__body">
-              <h3 class="step__title">Architect and translate</h3>
-              <p class="step__text">
-                This is the step most engagements skip. The roadmap becomes requirements, briefs, and system guides
-                your team can actually build from. What gets built, what has to be true for it to work, who needs to
-                weigh in, what could block it, and what it depends on.
-              </p>
-            </div>
+            <h3 class="step__title">Architect and translate</h3>
+            <p class="step__text">
+              This is the step most engagements skip. The roadmap becomes requirements, briefs, and system guides
+              your team can actually build from. What gets built, what has to be true for it to work, who needs to
+              weigh in, what could block it, and what it depends on.
+            </p>
             <p class="step__output"><strong>Output</strong> Exactly what we're building, and what has to be true for it to work.</p>
           </li>
           <li class="step">
             <span class="step__number" aria-hidden="true">03</span>
-            <div class="step__body">
-              <h3 class="step__title">Execute</h3>
-              <p class="step__text">
-                We build against the roadmap, not against whatever is trendy this quarter. Positioning, offers,
-                site experience, funnels, lifecycle, campaigns, integrations, all connected to the priorities we set.
-              </p>
-            </div>
+            <h3 class="step__title">Execute</h3>
+            <p class="step__text">
+              We build against the roadmap, not against whatever is trendy this quarter. Positioning, offers,
+              site experience, funnels, lifecycle, campaigns, integrations, all connected to the priorities we set.
+            </p>
             <p class="step__output"><strong>Output</strong> The idea gets into market.</p>
           </li>
           <li class="step">
             <span class="step__number" aria-hidden="true">04</span>
-            <div class="step__body">
-              <h3 class="step__title">Measure, learn, and reprioritize</h3>
-              <p class="step__text">
-                Did it work? Results are measured against the OKRs we set at the start and reviewed monthly.
-                What we learn determines what gets tested, optimized, or reprioritized next. Then the cycle runs again.
-              </p>
-            </div>
+            <h3 class="step__title">Measure, learn, and reprioritize</h3>
+            <p class="step__text">
+              Did it work? Results are measured against the OKRs we set at the start and reviewed monthly.
+              What we learn determines what gets tested, optimized, or reprioritized next. Then the cycle runs again.
+            </p>
             <p class="step__output"><strong>Output</strong> Evidence, and the next highest leverage priority.</p>
           </li>
         </ol>
@@ -248,11 +203,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- ===== Proof in numbers ===== -->
-    <section class="section proof-stats" aria-labelledby="proof-stats-title">
-      <div class="container">
-        <h2 class="section-label proof-stats__label" id="proof-stats-title">The Proof is in the Data</h2>
+    <section class="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <h2 class="proof__label" id="proof-title">The Proof is in the Data</h2>
 
-        <ul class="stats">
+        <ul class="proof__list">
           <li class="stat">
             <p class="stat__number">$305,000</p>
             <h3 class="stat__title">Monthly losses reversed</h3>
@@ -285,9 +240,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- ===== Testimonials ===== -->
-    <section class="section testimonials" aria-labelledby="testimonials-title">
-      <div class="container">
-        <h2 class="section-label" id="testimonials-title">Testimonials</h2>
+    <section class="band" aria-labelledby="testimonials-title">
+      <div class="wrap">
+        <h2 class="rail__label" id="testimonials-title">Testimonials</h2>
 
         <figure class="quote quote--featured">
           <blockquote class="quote__text">
@@ -302,7 +257,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </figcaption>
         </figure>
 
-        <div class="quote-grid">
+        <div class="quotes">
           <figure class="quote">
             <blockquote class="quote__text">
               <p>Digital Link Studio excels at operationalizing complex, cross-functional marketing programs. She builds cohesive systems that connect customer, product, data, and revenue—improving efficiency and effectiveness across launches. She challenges thoughtfully, leads without ego, and brings analytical rigor and strong business judgment to every decision.</p>
@@ -356,68 +311,75 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- ===== Capabilities ===== -->
-    <section class="section capabilities" aria-labelledby="capabilities-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-label">Capabilities</p>
-          <h2 class="section-title" id="capabilities-title">Strategy That Actually Gets Built</h2>
-          <p class="section-intro">
+    <section class="band band--paper" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <header class="rail rail--head-only">
+          <div class="rail__head">
+            <p class="rail__label">Capabilities</p>
+            <h2 class="title" id="capabilities-title">Strategy That Actually Gets Built</h2>
+          </div>
+          <p class="intro rail__aside">
             The roadmap determines what we tackle, not a predetermined list of deliverables. Depending on where
             the biggest opportunities are, that can mean building or optimizing any of the following.
           </p>
         </header>
 
-        <ul class="capability-grid">
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
-            <h3 class="capability__title">Shopify &amp; Ecommerce</h3>
-            <p class="capability__text">Store builds, redesigns, merchandising, PDPs, collections, cart and checkout optimization</p>
+        <ul class="caps">
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+            <h3 class="cap__title">Shopify &amp; Ecommerce</h3>
+            <p class="cap__text">Store builds, redesigns, merchandising, PDPs, collections, cart and checkout optimization</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
-            <h3 class="capability__title">Lifecycle &amp; Retention</h3>
-            <p class="capability__text">Email/SMS strategy, automated flows, segmentation, post purchase, winback, loyalty and referral</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+            <h3 class="cap__title">Lifecycle &amp; Retention</h3>
+            <p class="cap__text">Email/SMS strategy, automated flows, segmentation, post purchase, winback, loyalty and referral</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
-            <h3 class="capability__title">Data &amp; Growth Infrastructure</h3>
-            <p class="capability__text">Analytics, dashboards, attribution, integrations, automation and tech stack optimization</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+            <h3 class="cap__title">Data &amp; Growth Infrastructure</h3>
+            <p class="cap__text">Analytics, dashboards, attribution, integrations, automation and tech stack optimization</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
-            <h3 class="capability__title">Funnels &amp; Conversion</h3>
-            <p class="capability__text">Lead capture, landing pages, funnels, CRO, testing and customer journey optimization</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+            <h3 class="cap__title">Funnels &amp; Conversion</h3>
+            <p class="cap__text">Lead capture, landing pages, funnels, CRO, testing and customer journey optimization</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>
-            <h3 class="capability__title">Brand &amp; Messaging</h3>
-            <p class="capability__text">Positioning, buyer psychology, differentiators, messaging architecture, offers and content direction</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>
+            <h3 class="cap__title">Brand &amp; Messaging</h3>
+            <p class="cap__text">Positioning, buyer psychology, differentiators, messaging architecture, offers and content direction</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
-            <h3 class="capability__title">Product &amp; Programs</h3>
-            <p class="capability__text">Launches, bundles, subscriptions, loyalty programs, pricing, promotions and offer development</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg>
+            <h3 class="cap__title">Product &amp; Programs</h3>
+            <p class="cap__text">Launches, bundles, subscriptions, loyalty programs, pricing, promotions and offer development</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-6-5 0 4 2 5 6 5z"/></svg>
-            <h3 class="capability__title">Organic Growth</h3>
-            <p class="capability__text">SEO/AEO, content strategy, editorial, organic social and discoverability</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-6-5 0 4 2 5 6 5z"/></svg>
+            <h3 class="cap__title">Organic Growth</h3>
+            <p class="cap__text">SEO/AEO, content strategy, editorial, organic social and discoverability</p>
           </li>
-          <li class="capability">
-            <svg class="capability__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
-            <h3 class="capability__title">Campaign Architecture</h3>
-            <p class="capability__text">BFCM, launches, seasonal campaigns and coordinated journeys across web, email/SMS and organic</p>
+          <li class="cap">
+            <svg class="cap__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
+            <h3 class="cap__title">Campaign Architecture</h3>
+            <p class="cap__text">BFCM, launches, seasonal campaigns and coordinated journeys across web, email/SMS and organic</p>
           </li>
         </ul>
       </div>
     </section>
 
     <!-- ===== Who this is for ===== -->
-    <section class="section fit" aria-labelledby="fit-title">
-      <div class="container fit__inner">
+    <section class="band" aria-labelledby="fit-title">
+      <div class="wrap fit">
+        <figure class="fit__media">
+          <img src="assets/images/founder.jpg" alt="Shanda, founder of Digital Link Studio" width="688" height="808" loading="lazy">
+          <figcaption class="fit__badge">Since 2018</figcaption>
+        </figure>
+
         <div class="fit__content">
-          <p class="section-label">Who this is for</p>
-          <h2 class="section-title" id="fit-title">A handful of clients. On purpose.</h2>
+          <p class="rail__label">Who this is for</p>
+          <h2 class="title" id="fit-title">A handful of clients. On purpose.</h2>
           <div class="fit__text">
             <p>
               Real partnership means sitting in the room through the wins and the mistakes, and that can't be
@@ -434,64 +396,82 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <figure class="fit__media">
-          <img src="assets/images/founder.jpg" alt="Shanda, founder of Digital Link Studio" width="688" height="808" loading="lazy">
-          <figcaption class="fit__badge">Since 2018</figcaption>
-        </figure>
+    <!-- ===== The team ===== -->
+    <section class="band band--paper" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="rail rail--head-only">
+          <div class="rail__head">
+            <p class="rail__label">The team behind your roadmap</p>
+            <h2 class="title" id="team-title">One partner in the room. A trained team in every lane.</h2>
+          </div>
+          <p class="intro rail__aside">
+            You are never handed off to strangers. Every specialist works inside the same system, process and quality
+            standards, and every level draws from the same team. Higher levels simply put more of their time on your roadmap.
+          </p>
+        </header>
+
+        <!-- Members without a photo show their initials as a placeholder until photos are provided -->
+        <ul class="team">
+          {team.map((m) => (
+            <li class:list={['member', { 'member--lead': m.lead }]}>
+              {m.photo ? (
+                <img class="member__photo" src={m.photo} alt="" width="688" height="808" loading="lazy">
+              ) : (
+                <span class="member__photo member__photo--placeholder" aria-hidden="true">{initials(m.name)}</span>
+              )}
+              <div class="member__body">
+                <h3 class="member__name">{m.name}</h3>
+                <p class="member__role">{m.role}</p>
+                <p class="member__bio">{m.bio}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
     <!-- ===== Growth Partnership levels ===== -->
-    <section class="section pricing" aria-labelledby="pricing-title">
-      <div class="container">
-        <header class="section-header">
-          <p class="section-label">The Growth Partnership</p>
-          <h2 class="section-title" id="pricing-title">Three levels of partnership. One standard of work.</h2>
-          <p class="section-intro">
+    <section class="band" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <header class="rail rail--head-only">
+          <div class="rail__head">
+            <p class="rail__label">The Growth Partnership</p>
+            <h2 class="title" id="pricing-title">Three levels of partnership. One standard of work.</h2>
+          </div>
+          <p class="intro rail__aside">
             Every level includes strategy and execution. What changes is how much of the roadmap
             your hours can carry, so you know exactly what to expect before we start.
           </p>
         </header>
 
-        <ul class="tier-grid">
+        <ul class="tiers">
           <li class="tier">
-            <div class="tier__head">
-              <p class="tier__label">Advisory</p>
-            </div>
+            <p class="tier__label">Advisory</p>
             <h3 class="tier__name">Growth Partnership</h3>
-            <div class="tier__cost">
-              <p class="tier__price"><span class="tier__from">Starts at</span> $10,000<span class="tier__period" aria-hidden="true">/month</span><span class="visually-hidden"> per month</span></p>
-              <p class="tier__hours">From 50 hours a month</p>
-            </div>
+            <p class="tier__price"><span class="tier__from">Starts at</span> $10,000<span class="tier__period" aria-hidden="true">/month</span><span class="visually-hidden"> per month</span></p>
+            <p class="tier__hours">From 50 hours a month</p>
             <p class="tier__text">
               Strategic direction and roadmap ownership, with execution included as the hours allow.
               Shanda leads the work personally, and the team steps in as capacity allows.
             </p>
           </li>
           <li class="tier tier--featured">
-            <div class="tier__head">
-              <p class="tier__label">Hybrid</p>
-              <p class="tier__badge">The core model</p>
-            </div>
+            <p class="tier__label">Hybrid <span class="tier__badge">The core model</span></p>
             <h3 class="tier__name">Growth Partnership Plus</h3>
-            <div class="tier__cost">
-              <p class="tier__price"><span class="tier__from">Starts at</span> $15,000<span class="tier__period" aria-hidden="true">/month</span><span class="visually-hidden"> per month</span></p>
-              <p class="tier__hours">From 75 hours a month</p>
-            </div>
+            <p class="tier__price"><span class="tier__from">Starts at</span> $15,000<span class="tier__period" aria-hidden="true">/month</span><span class="visually-hidden"> per month</span></p>
+            <p class="tier__hours">From 75 hours a month</p>
             <p class="tier__text">
               A real blend of strategy and execution. Shanda directs, and the team executes a meaningful share of the roadmap.
             </p>
           </li>
           <li class="tier">
-            <div class="tier__head">
-              <p class="tier__label">Hands on</p>
-            </div>
+            <p class="tier__label">Hands on</p>
             <h3 class="tier__name">Growth Partnership Premium</h3>
-            <div class="tier__cost">
-              <p class="tier__price"><span class="tier__from">Starts at</span> $20,000<span class="tier__period" aria-hidden="true">/month</span><span class="visually-hidden"> per month</span></p>
-              <p class="tier__hours">From 100 hours a month</p>
-            </div>
+            <p class="tier__price"><span class="tier__from">Starts at</span> $20,000<span class="tier__period" aria-hidden="true">/month</span><span class="visually-hidden"> per month</span></p>
+            <p class="tier__hours">From 100 hours a month</p>
             <p class="tier__text">
               Full roadmap ownership. Shanda leads, and the team executes the roadmap end to end.
             </p>
@@ -517,11 +497,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- ===== Live Growth Snapshot offer ===== -->
-    <section class="section offer" id="growth-snapshot" aria-labelledby="offer-title">
-      <div class="container container--narrow">
-        <p class="section-label offer__label">Live Growth Snapshot</p>
-        <h2 class="offer__title" id="offer-title">Start with 60 minutes.</h2>
-        <div class="offer__text">
+    <section class="offer" id="growth-snapshot" aria-labelledby="offer-title">
+      <div class="wrap offer__inner">
+        <div>
+          <p class="offer__label">Live Growth Snapshot</p>
+          <h2 class="offer__title" id="offer-title">Start with 60 minutes.</h2>
+        </div>
+        <div class="offer__body">
           <p>
             The Live Growth Snapshot is a live session, not a sales call in an audit costume. You talk first.
             Then we screen share and walk your actual numbers across measurement, site, lifecycle, and messaging,
@@ -531,21 +513,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             You leave with two or three specific opportunities, each with a number attached.
             Not a list of problems. A place to look.
           </p>
+          <p class="offer__price"><strong>$149</strong>, credited in full toward the Growth Audit if you go further.</p>
+          <a class="btn btn--light" href={BOOKING_URL}>Book your Live Growth Snapshot</a>
         </div>
-        <p class="offer__price"><strong>$149</strong>, credited in full toward the Growth Audit if you go further.</p>
-        <a class="btn btn--primary" href="https://calendly.com/shanda-digitallink/live-growth-snapshot">Book your Live Growth Snapshot</a>
       </div>
     </section>
 
     <!-- ===== FAQ ===== -->
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container container--narrow">
-        <header class="section-header faq__header">
-          <p class="section-label">Frequently Asked Questions</p>
-          <h2 class="section-title" id="faq-title">Questions and answers</h2>
+    <section class="band" aria-labelledby="faq-title">
+      <div class="wrap rail">
+        <header class="rail__head">
+          <p class="rail__label">Frequently Asked Questions</p>
+          <h2 class="title" id="faq-title">Questions and answers</h2>
         </header>
 
-        <div class="faq__list">
+        <div class="faq">
           <details class="faq__item" open>
             <summary class="faq__question"><h3>How is this different from hiring an agency?</h3></summary>
             <div class="faq__answer">
@@ -580,4 +562,4 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </section>
   </main>
-</BaseLayout>
+</SiteLayout>
