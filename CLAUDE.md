@@ -5,8 +5,9 @@ Standing instructions for anyone working on this project, including AI coding as
 ## Project
 
 - This is the Digital Link Studio marketing website.
-- Keep the existing plain HTML, CSS and JavaScript approach (`index.html`, `css/styles.css`, `js/main.js`, `assets/`).
-- Do not add frameworks, dependencies or build tools unless there is a clear need. Explain the need first.
+- The site is built with Astro as a static site (`src/pages/`, `src/layouts/BaseLayout.astro`, `src/components/`, `src/data/site.ts`, `src/styles/styles.css`, `src/scripts/main.js`, `public/assets/`). The owner chose Astro so the site can be edited in one place and hosted on Cloudflare Pages. See `README.md` for how to run and build it.
+- Keep pages as static HTML. Ship no client JavaScript beyond `src/scripts/main.js` unless a feature needs it, and keep core content and navigation working without scripts.
+- Do not add other frameworks, Astro integrations, dependencies or build tools unless there is a clear need. Explain the need first.
 
 ## Guidance
 
@@ -33,7 +34,7 @@ Standing instructions for anyone working on this project, including AI coding as
 
 ## Verification
 
-- After relevant changes, check desktop and mobile layouts, keyboard interactions, links and browser console errors.
+- After relevant changes, run `npm run build`, then check desktop and mobile layouts, keyboard interactions, links and browser console errors on the built site (`npm run preview`).
 - Use the existing tools for appropriate checks.
 - Explain what was tested and what remains untested.
 - Track existing issues outside the requested scope in `SITE_TODO.md`, then continue the requested task unless they prevent it from working. Do not silently expand the task.

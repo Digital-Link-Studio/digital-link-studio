@@ -1,0 +1,44 @@
+---
+import { CTA_LABEL, servicePages, type PageKey } from '../data/site';
+
+interface Props {
+  current: PageKey;
+  ctaHref: string;
+}
+
+const { current, ctaHref } = Astro.props;
+const here = (key: PageKey) => (key === current ? 'page' : undefined);
+---
+<header class="site-header">
+    <div class="site-header__inner">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <a class="logo" href="index.html">Digital Link Studio</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html" aria-current={here('home')}>Home</a></li>
+          <li class="site-nav__item">
+            <button class="site-nav__link site-nav__trigger" type="button" aria-controls="nav-how-we-help">
+              How we help
+              <svg class="site-nav__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M4 6 L8 10 L12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul class="site-nav__sub" id="nav-how-we-help">
+              {servicePages.map((p) => (
+                <li><a class="site-nav__sublink" href={p.href} aria-current={here(p.key)}>{p.navLabel}</a></li>
+              ))}
+            </ul>
+          </li>
+          <li><a class="site-nav__link" href="contact.html" aria-current={here('contact')}>Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary btn--small site-header__cta" href={ctaHref}>{CTA_LABEL}</a>
+    </div>
+  </header>
