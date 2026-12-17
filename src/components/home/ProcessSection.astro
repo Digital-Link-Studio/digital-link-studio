@@ -1,0 +1,26 @@
+---
+// The process: a real sequence that repeats, so it is an ordered list.
+// The visible step numbers are decorative; the <ol> already gives screen readers the count.
+import RouteSection from '../RouteSection.astro';
+import { processSteps } from '../../data/home';
+---
+<RouteSection stop="The Process" id="process">
+  <header class="section-heading">
+    <h2 class="section-heading__title">Growth is a cycle, not a project.</h2>
+    <p class="section-heading__intro">
+      We find the highest leverage opportunity, build against it, measure what actually changed,
+      and use that to decide what comes next. Then we run it again.
+    </p>
+  </header>
+
+  <ol class="process-steps">
+    {processSteps.map((step, index) => (
+      <li class="process-step">
+        <span class="process-step__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <h3 class="process-step__title">{step.title}</h3>
+        <p class="process-step__text">{step.text}</p>
+        <p class="process-step__output"><strong>Output</strong> {step.output}</p>
+      </li>
+    ))}
+  </ol>
+</RouteSection>

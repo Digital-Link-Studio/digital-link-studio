@@ -1,0 +1,1641 @@
+/* ==========================================================================
+   Digital Link Studio: site styles (new design)
+
+   Used by SiteLayout.astro. Pages still on the previous design use styles.css.
+
+   The idea: "the route". One blue line runs down the left margin of the
+   homepage, from the hero to the Live Growth Snapshot offer. Each section is
+   a stop on it. It is the "link" in Digital Link: strategy carried through to
+   what gets built. Everything else stays quiet: one typeface, ink on white,
+   rules instead of boxes, and the blue used only for the route, links and focus.
+
+   Contents
+     1.  Fonts
+     2.  Design tokens
+     3.  Base
+     4.  Accessibility helpers
+     5.  Layout: container, route sections, section headings
+     6.  Buttons
+     7.  Brand
+     8.  Site header and navigation
+     9.  Human / Machine toggle (styles live in ViewToggle.astro)
+     10. Homepage sections
+     11. Site footer
+     12. User preferences: reduced motion, forced colours, print
+
+   Class names follow block__element--modifier, named for what a thing is
+   (.plan__price), not how it looks.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Fonts
+   Schibsted Grotesk (SIL Open Font License, see public/assets/fonts/OFL.txt),
+   self-hosted as one variable file per character set, weights 400 to 900.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+
+/* ==========================================================================
+   2. Design tokens
+   Every colour pair used for text meets WCAG AA (4.5:1, or 3:1 for large
+   text). Ratios are noted beside each colour.
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --color-paper: #ffffff;
+  --color-stone: #eceee9;          /* alternate section background */
+  --color-ink: #16181d;            /* text */
+  --color-ink-soft: #4a5059;       /* secondary text */
+  --color-route: #2b3fe0;          /* the route, links, focus */
+  --color-route-on-dark: #a9b3ff;  /* the route, links and focus on ink */
+  --color-on-dark: #ffffff;        /* text on ink */
+  --color-on-dark-soft: #b9bec8;   /* secondary text on ink */
+  --color-rule: #c8ccd1;           /* hairlines between items (decorative) */
+  --color-rule-strong: #16181d;    /* rules that start a group */
+
+  /* Type */
+  --font-sans: "Schibsted Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.3vw, 1.375rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.5rem);
+  --text-display: clamp(2.75rem, 1.4rem + 5.4vw, 6.25rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(4rem, 2.75rem + 5vw, 8rem);
+  --container-width: 80rem;
+
+  /* The route: where the line sits and how far content is indented from it */
+  --route-x: 0.375rem;             /* line position from the content edge */
+  --route-width: 3px;
+  --route-indent: 1.75rem;         /* content starts this far in on narrow screens */
+  --route-stop-column: 12.5rem;    /* margin column for stop names on wide screens */
+  --route-color: var(--color-route);
+
+  /* Shape */
+  --radius-small: 0.375rem;
+  --radius-medium: 0.625rem;
+
+  /* Focus ring: changes to a lighter blue on dark backgrounds */
+  --focus-color: var(--color-route);
+}
+
+
+/* ==========================================================================
+   3. Base
+   Resets use :where() so they carry no specificity and never override a
+   component rule.
+   ========================================================================== */
+
+:where(.site) {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  /* Keeps the fallback font the same visual size while the web font loads (less layout shift) */
+  font-size-adjust: from-font;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.site) *,
+:where(.site) *::before,
+:where(.site) *::after {
+  box-sizing: border-box;
+}
+
+:where(.site) :is(h1, h2, h3, p, figure, blockquote, ul, ol) {
+  margin: 0;
+}
+
+:where(.site) :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+:where(.site) :is(h1, h2, h3) {
+  font-weight: 750;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:where(.site) p {
+  text-wrap: pretty;
+}
+
+:where(.site) :is(img, svg, picture) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.site a) {
+  color: var(--color-route);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:where(.site a:hover) {
+  text-decoration-thickness: 2px;
+}
+
+:where(.site) strong {
+  font-weight: 700;
+}
+
+/* Smooth scrolling to in-page links, only for people who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site) {
+    scroll-behavior: smooth;
+  }
+}
+
+
+/* ==========================================================================
+   4. Accessibility helpers
+   ========================================================================== */
+
+/* Hidden visually, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: off screen until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+  border-radius: var(--radius-small);
+  translate: 0 -200%;
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+/* One visible focus ring for every interactive element (3:1 or better on every background) */
+.site :focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   5. Layout: container, route sections, section headings
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---- Route section (see RouteSection.astro) ---------------------------- */
+
+.route-section--paper { background: var(--color-paper); }
+.route-section--stone { background: var(--color-stone); }
+
+.route-section--ink {
+  --route-color: var(--color-route-on-dark);
+  --focus-color: var(--color-route-on-dark);
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+}
+
+.route-section__inner {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding-block: var(--section-space);
+  padding-inline-start: calc(var(--gutter) + var(--route-indent));
+}
+
+/* The line itself. Each section draws its own piece; stacked, they read as one. */
+.route-section__inner::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--gutter) + var(--route-x));
+  width: var(--route-width);
+  background: var(--route-color);
+}
+
+/* The offer ends the line at its stop (the hero start is set in its own block) */
+.route-section--route-end .route-section__inner::before {
+  inset-block-end: auto;
+  height: calc(var(--section-space) + 0.6rem);
+}
+
+.route-section--route-none .route-section__inner::before {
+  display: none;
+}
+
+/* ---- Stops on the route ----------------------------------------------- */
+
+.route-stop {
+  position: relative;
+  font-size: var(--text-small);
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--route-color);
+}
+
+/* The stop marker: a ring on the line, level with the stop name */
+.route-stop::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-start: calc(-1 * var(--route-indent) + var(--route-x) + var(--route-width) / 2);
+  width: 0.875rem;
+  height: 0.875rem;
+  translate: -50% -50%;
+  background: var(--color-paper);
+  border: 3px solid var(--route-color);
+  border-radius: 50%;
+}
+
+.route-section--stone .route-stop::before { background: var(--color-stone); }
+.route-section--ink .route-stop::before { background: var(--color-ink); }
+
+/* Start and end of the route: solid markers */
+.route-section--route-start .route-stop::before {
+  background: var(--route-color);
+}
+
+.route-section--route-end .route-stop::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--route-color);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--route-color) 22%, transparent);
+}
+
+/* Off the route: the stop name stays, the marker goes */
+.route-section--route-none .route-stop::before {
+  display: none;
+}
+
+/* Wide screens: stop names move into a margin column beside the content */
+@media (min-width: 64rem) {
+  .route-section__inner {
+    --route-indent: 1.5rem;
+    grid-template-columns: var(--route-stop-column) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .route-stop {
+    padding-block-start: 0.15rem;
+    padding-inline-end: 1rem;
+  }
+
+  .route-section__content {
+    grid-column: 2;
+  }
+}
+
+/* ---- Section headings ------------------------------------------------- */
+
+.section-heading {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-end: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.section-heading__title {
+  max-width: 20ch;
+  font-size: var(--text-h2);
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+
+.section-heading__intro {
+  max-width: 46ch;
+  padding-block-start: 0.35rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 72rem) {
+  .section-heading {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 4rem;
+  }
+}
+
+
+/* ==========================================================================
+   6. Buttons
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  /* Transparent border so the button keeps an outline in Windows High Contrast */
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.button--primary {
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+}
+
+.button--primary:hover {
+  background: var(--color-route);
+}
+
+.button--on-dark {
+  color: var(--color-ink);
+  background: var(--color-on-dark);
+}
+
+.button--on-dark:hover {
+  background: var(--color-route-on-dark);
+}
+
+.button--large {
+  min-height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 150ms ease;
+  }
+}
+
+
+/* ==========================================================================
+   7. Brand
+   ========================================================================== */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.brand__mark {
+  width: 2.25rem;
+  height: auto;
+  color: var(--color-route);
+}
+
+.brand--on-dark {
+  color: var(--color-on-dark);
+}
+
+.brand--on-dark .brand__mark {
+  color: var(--color-route-on-dark);
+}
+
+
+/* ==========================================================================
+   8. Site header and navigation
+   Layout is chosen by src/scripts/site-header.js:
+     .site-header (default)  narrow: links live in the Menu popover
+     .site-header.is-wide    wide: links sit inline in the row
+   ========================================================================== */
+
+.site-header {
+  anchor-name: --site-header;
+  position: relative;
+  z-index: 10;
+  background: var(--color-paper);
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 4.5rem;
+  padding-block: 0.75rem;
+}
+
+/* Items keep their natural width so the script can tell when the row overflows */
+.site-header__inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-nav {
+  margin-inline-start: auto;
+}
+
+/* While the script measures, nothing animates */
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+/* ---- Menu button (narrow layout) -------------------------------------- */
+
+.site-nav__menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-weight: 650;
+  color: var(--color-ink);
+  background: transparent;
+  border: 1px solid var(--color-ink-soft);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+/* Three lines: two borders and a middle bar */
+.site-nav__menu-icon {
+  width: 1.125rem;
+  height: 0.75rem;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+/* ---- The list as a popover (narrow layout) ---------------------------- */
+
+.site-header:not(.is-wide) .site-nav__list {
+  position: fixed;
+  /* Fallback first: browsers without anchor positioning keep this offset */
+  inset: 4.5rem 0 auto;
+  inset-block-start: anchor(--site-header bottom);
+  width: 100%;
+  max-height: calc(100dvh - 5rem);
+  margin: 0;
+  padding: 0.5rem var(--gutter) 1.5rem;
+  overflow: auto;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 0;
+  border-block-end: 1px solid var(--color-rule);
+  box-shadow: 0 1.5rem 2rem -1.5rem rgb(22 24 29 / 0.25);
+}
+
+.site-header:not(.is-wide) .site-nav__list > li {
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.site-header:not(.is-wide) .site-nav__link {
+  width: 100%;
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+}
+
+.site-header:not(.is-wide) .site-nav__submenu {
+  padding-block-end: 0.75rem;
+  padding-inline-start: 1rem;
+}
+
+.site-header:not(.is-wide) .site-nav__list > .site-nav__menu-cta {
+  padding-block-start: 1.25rem;
+  border: 0;
+}
+
+.site-header:not(.is-wide) .site-nav__menu-cta .button {
+  width: 100%;
+}
+
+/* The row button only appears in the wide layout */
+.site-header:not(.is-wide) .site-header__cta {
+  display: none;
+}
+
+/* ---- Inline list (wide layout) ---------------------------------------- */
+
+.site-header.is-wide .site-nav__menu-button,
+.site-header.is-wide .site-nav__menu-cta {
+  display: none;
+}
+
+.site-header.is-wide .site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-header.is-wide .site-nav__link {
+  padding-inline: 0.75rem;
+}
+
+/* The dropdown: a popover placed under its button */
+.site-header.is-wide .site-nav__submenu[popover] {
+  position: absolute;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  inset: auto;
+  height: auto;
+  min-width: 16rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  overflow: visible;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-medium);
+  box-shadow: 0 1rem 2rem -1rem rgb(22 24 29 / 0.3);
+}
+
+/* Without anchor positioning the script sets top and left instead */
+@supports not (position-area: block-end) {
+  .site-header.is-wide .site-nav__submenu[popover] {
+    position: fixed;
+    margin: 0;
+  }
+}
+
+.site-header.is-wide .site-nav__submenu:not(:popover-open) {
+  display: none;
+}
+
+.site-header.is-wide .site-nav__submenu:popover-open {
+  display: grid;
+}
+
+.site-header.is-wide .site-nav__sublink {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-small);
+}
+
+.site-header.is-wide .site-nav__sublink:hover {
+  background: var(--color-stone);
+}
+
+/* ---- Links (both layouts) --------------------------------------------- */
+
+.site-nav__link,
+.site-nav__sublink {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.site-nav__sublink {
+  font-weight: 500;
+}
+
+.site-nav__link:hover,
+.site-nav__sublink:hover {
+  color: var(--color-route);
+}
+
+/* Current page: an underline, so it is not shown by colour alone */
+.site-nav__link[aria-current="page"],
+.site-nav__sublink[aria-current="page"],
+.site-nav__group-button.is-current-section {
+  text-decoration: underline 2px var(--color-route);
+  text-underline-offset: 0.45em;
+}
+
+/* Chevron on "How we help": points down, flips when open */
+.site-nav__chevron {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-block-start: -0.25rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: 45deg;
+}
+
+.site-nav__group-button[aria-expanded="true"] .site-nav__chevron {
+  margin-block-start: 0.2rem;
+  rotate: 225deg;
+}
+
+/* ---- Browsers without popover support --------------------------------- */
+/* The script stops early, so show every link inline and let the row wrap */
+@supports not selector(:popover-open) {
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav__menu-button,
+  .site-header__cta {
+    display: none;
+  }
+
+  .site-header .site-nav__list {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    width: auto;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .site-header .site-nav__list > li {
+    border: 0;
+  }
+}
+
+
+/* ==========================================================================
+   9. Human / Machine toggle
+   Lives with its component, src/components/ViewToggle.astro, because the
+   pages in the previous design use it too.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   10. Homepage sections
+   ========================================================================== */
+
+/* ---- Hero -------------------------------------------------------------- */
+
+.hero {
+  --hero-space-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.hero .route-section__inner {
+  padding-block: var(--hero-space-top) clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/* The route starts level with the kicker */
+.hero .route-section__inner::before {
+  inset-block-start: calc(var(--hero-space-top) + 0.6rem);
+}
+
+.hero__kicker {
+  max-width: 40ch;
+  font-size: var(--text-lead);
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+.hero__title {
+  max-width: 15ch;
+  margin-block-start: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-size: var(--text-display);
+  font-weight: 830;
+  line-height: 0.97;
+  letter-spacing: -0.038em;
+}
+
+.hero__body {
+  display: grid;
+  gap: 2rem;
+  margin-block-start: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.hero__lead {
+  max-width: 56ch;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+.hero__action {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.hero__tagline {
+  max-width: 30ch;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+/* Wide screens: the hero has no stop name, so it takes the margin column
+   too and the headline starts close to the line */
+@media (min-width: 64rem) {
+  .hero .route-stop {
+    position: absolute;
+    inset-block-start: var(--hero-space-top);
+    inset-inline-start: calc(var(--gutter) + var(--route-indent));
+  }
+
+  .hero .route-section__content {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 72rem) {
+  .hero__body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 4rem;
+  }
+}
+
+/* The one orchestrated moment: the route draws itself down from the start */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .route-section__inner::before {
+    transform-origin: top;
+    animation: route-draw 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+}
+
+@keyframes route-draw {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+
+/* ---- Client logos ------------------------------------------------------ */
+
+.client-logos .route-section__inner {
+  padding-block: 0 clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.client-logos__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem 3rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.client-logos__image {
+  width: auto;
+  height: var(--logo-height);
+  /* Logos in one quiet tone, so no single brand colour dominates */
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.85;
+}
+
+/* ---- The challenge ----------------------------------------------------- */
+
+.challenge-list {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+
+.challenge {
+  display: grid;
+  gap: 0.75rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 2px solid var(--color-rule-strong);
+}
+
+.challenge__title {
+  font-size: var(--text-h3);
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+.challenge__text {
+  max-width: 52ch;
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 48rem) {
+  .challenge-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Handoff statement ------------------------------------------------- */
+
+.handoff__title {
+  max-width: 22ch;
+  font-size: clamp(2.125rem, 1.3rem + 3.4vw, 4.5rem);
+  font-weight: 760;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+
+.handoff__text {
+  max-width: 58ch;
+  margin-block-start: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-on-dark-soft);
+}
+
+/* ---- The process ------------------------------------------------------- */
+
+.process-steps {
+  display: grid;
+  gap: 2.75rem 2rem;
+}
+
+.process-step {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 2px solid var(--color-rule-strong);
+}
+
+.process-step__number {
+  font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3.25rem);
+  font-weight: 820;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-route);
+}
+
+.process-step__title {
+  font-size: var(--text-h3);
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+.process-step__text {
+  color: var(--color-ink-soft);
+}
+
+.process-step__output {
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.process-step__output strong {
+  display: block;
+  font-size: var(--text-small);
+  color: var(--color-route);
+}
+
+@media (min-width: 48rem) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Four across: a subgrid lines up numbers, titles, text and outputs across all steps */
+@media (min-width: 80rem) {
+  .process-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    row-gap: 0;
+  }
+
+  .process-steps > .process-step {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* ---- Results ----------------------------------------------------------- */
+
+.result {
+  display: grid;
+  gap: 1rem;
+  padding-block: 2rem;
+  border-block-start: 2px solid var(--color-rule-strong);
+}
+
+.result:last-child {
+  padding-block-end: 0;
+}
+
+.result__figure {
+  font-size: clamp(2.75rem, 1.9rem + 3.2vw, 4.5rem);
+  font-weight: 830;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.result__detail {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.result__title {
+  font-size: var(--text-h3);
+  font-weight: 720;
+}
+
+.result__text {
+  max-width: 56ch;
+  color: var(--color-ink-soft);
+}
+
+.result__client {
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+@media (min-width: 60rem) {
+  .result {
+    grid-template-columns: 22rem minmax(0, 1fr) 9rem;
+    align-items: start;
+    column-gap: 3rem;
+  }
+
+  .result__client {
+    padding-block-start: 0.35rem;
+    text-align: end;
+  }
+}
+
+/* ---- Testimonials ------------------------------------------------------ */
+
+.testimonial {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+/* Hang the opening quotation mark in the margin so the text edge stays straight */
+.testimonial__quote p::before {
+  content: "\201C";
+  margin-inline-start: -0.5em;
+}
+
+.testimonial__quote p::after {
+  content: "\201D";
+}
+
+.testimonial--featured .testimonial__quote {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 1.05rem + 1.9vw, 2.625rem);
+  font-weight: 560;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+}
+
+.testimonial--featured .testimonial__quote p::before {
+  margin-inline-start: -0.45em;
+}
+
+.testimonial__author {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: center;
+}
+
+/* Astro wraps each photo in <picture>; that wrapper is the grid item */
+.testimonial__author > picture {
+  grid-row: span 2;
+}
+
+.testimonial__photo {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial--featured .testimonial__photo {
+  width: 4rem;
+  height: 4rem;
+}
+
+.testimonial__name {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.testimonial__role {
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+.testimonial-grid {
+  display: grid;
+  gap: 3rem 4rem;
+  margin-block-start: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+}
+
+.testimonial-grid .testimonial {
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+@media (min-width: 52rem) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Capabilities ------------------------------------------------------ */
+
+.capability-list {
+  display: grid;
+  column-gap: 4rem;
+}
+
+.capability {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.25rem;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.capability__title {
+  font-size: 1.125rem;
+  font-weight: 720;
+}
+
+.capability__text {
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 48rem) {
+  .capability-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Who this is for --------------------------------------------------- */
+
+.fit__layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.fit__portrait {
+  max-width: 24rem;
+}
+
+.fit__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-medium);
+}
+
+.fit__caption {
+  margin-block-start: 0.75rem;
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+
+.fit__text {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.fit__text p {
+  max-width: 58ch;
+}
+
+.fit__text .section-heading__title {
+  margin-block-end: 0.75rem;
+}
+
+@media (min-width: 64rem) {
+  .fit__layout {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    column-gap: clamp(3rem, 2rem + 3vw, 5.5rem);
+  }
+}
+
+/* ---- Team -------------------------------------------------------------- */
+
+.team-member {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.25rem;
+  row-gap: 0.75rem;
+  align-items: center;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.team-member--lead {
+  border-block-start: 2px solid var(--color-rule-strong);
+}
+
+.team-member__photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Until a photo is provided: initials in a ring */
+.team-member__photo--placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-soft);
+  border: 1px solid var(--color-ink-soft);
+}
+
+.team-member__name {
+  font-size: 1.1875rem;
+  font-weight: 720;
+}
+
+.team-member__role {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-route);
+}
+
+.team-member__bio {
+  grid-column: 1 / -1;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 60rem) {
+  .team-member {
+    grid-template-columns: auto 16rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+
+  .team-member__bio {
+    grid-column: 3;
+  }
+}
+
+/* ---- Partnership levels ------------------------------------------------ */
+
+.plan-list {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.plan {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 2px solid var(--color-rule-strong);
+}
+
+.plan--featured {
+  /* Thicker rule; the padding drops by the same 4px so the content stays level */
+  padding-block-start: calc(1.5rem - 4px);
+  border-block-start: 6px solid var(--color-route);
+}
+
+.plan__style {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-small);
+  font-weight: 650;
+  color: var(--color-ink-soft);
+}
+
+.plan__badge {
+  padding: 0 0.5rem;
+  line-height: 1.6;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  background: var(--color-route);
+  border-radius: var(--radius-small);
+}
+
+.plan__name {
+  font-size: 1.375rem;
+  font-weight: 760;
+}
+
+.plan__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  margin-block-start: 0.5rem;
+}
+
+.plan__price-label {
+  flex-basis: 100%;
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+
+.plan__amount {
+  font-size: clamp(2.25rem, 1.75rem + 1.6vw, 3.25rem);
+  font-weight: 830;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.plan__period {
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.plan__hours {
+  font-weight: 650;
+}
+
+.plan__text {
+  color: var(--color-ink-soft);
+}
+
+/* Three across: a subgrid keeps names, prices and hours level across the plans */
+@media (min-width: 60rem) {
+  .plan-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    gap: 0.75rem 2.5rem;
+  }
+
+  .plan-list > .plan {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+.plan-extras {
+  display: grid;
+  gap: 1.5rem 4rem;
+  margin-block-start: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.plan-extras__title {
+  font-size: var(--text-h3);
+  font-weight: 720;
+}
+
+.included-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* A short route-blue bar marks each item */
+.included-list li {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.75rem;
+}
+
+.included-list li::before {
+  content: "";
+  height: 3px;
+  margin-block-start: 0.8em;
+  background: var(--color-route);
+}
+
+.plan-extras__action {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.85rem;
+}
+
+.plan-extras__note {
+  max-width: 34ch;
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 60rem) {
+  .plan-extras {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .plan-extras__action {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---- Live Growth Snapshot offer (end of the route) -------------------- */
+
+.snapshot-offer__layout {
+  display: grid;
+  gap: 2rem 5rem;
+}
+
+.snapshot-offer__title {
+  max-width: 10ch;
+  font-size: var(--text-display);
+  font-weight: 830;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.snapshot-offer__body {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 54ch;
+  font-size: 1.125rem;
+}
+
+.snapshot-offer__price {
+  margin-block: 0.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.snapshot-offer__price strong {
+  font-size: 1.5em;
+  font-weight: 830;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 72rem) {
+  .snapshot-offer__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---- FAQ (Modern Web Guidance, "accordion") ---------------------------- */
+
+.faq-list {
+  max-width: 56rem;
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.faq {
+  border-block-start: 1px solid var(--color-rule);
+}
+
+.faq__question {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding-block: 1.25rem;
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Hide the default triangle in WebKit */
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus or minus right before the question, where the eye starts reading.
+   Text rather than a drawing, so it survives forced colours. The empty
+   alternative text hides it from screen readers, which already announce
+   expanded and collapsed. */
+.faq__question::before {
+  content: "+" / "";
+  flex: none;
+  width: 1ch;
+  font-weight: 500;
+  color: var(--color-route);
+}
+
+.faq[open] > .faq__question::before {
+  content: "\2212" / "";
+}
+
+.faq__question:hover {
+  color: var(--color-route);
+}
+
+.faq__answer {
+  padding-block-end: 1.5rem;
+  padding-inline-start: calc(1ch + 0.85rem);
+}
+
+.faq__answer p {
+  max-width: 64ch;
+  color: var(--color-ink-soft);
+}
+
+/* Smooth open and close where supported (Chromium today); others open instantly */
+@supports (interpolate-size: allow-keywords) {
+  .faq::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .faq:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq::details-content {
+      transition: block-size 0.3s ease-in-out, content-visibility 0.3s;
+      transition-behavior: allow-discrete;
+    }
+  }
+}
+
+
+/* ==========================================================================
+   11. Site footer
+   ========================================================================== */
+
+.site-footer {
+  --focus-color: var(--color-route-on-dark);
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+}
+
+/* :where() keeps this at zero specificity so button colours still win */
+:where(.site-footer a) {
+  color: var(--color-on-dark);
+}
+
+.site-footer__main {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5rem) 3rem;
+}
+
+.site-footer__tagline {
+  max-width: 30ch;
+  margin-block-start: 1rem;
+  color: var(--color-on-dark-soft);
+}
+
+.site-footer__links {
+  display: grid;
+  gap: 0.25rem 2.5rem;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  text-decoration: none;
+}
+
+.site-footer__links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer__links a[aria-current="page"] {
+  text-decoration: underline 2px var(--color-route-on-dark);
+  text-underline-offset: 0.35em;
+}
+
+.site-footer__cta {
+  justify-self: start;
+}
+
+/* The rule sits on this inner row, so it lines up with the content above */
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem 2rem;
+  font-size: var(--text-small);
+  color: var(--color-on-dark-soft);
+  border-block-start: 1px solid rgb(255 255 255 / 0.18);
+}
+
+:where(.site-footer__meta a) {
+  color: var(--color-on-dark-soft);
+}
+
+/* The agent file links sit side by side */
+.site-footer__agent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* Keeps the small footer links a comfortable target (WCAG 2.5.8, 24 by 24 px) */
+.site-footer__meta p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+  .site-footer__links {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+  }
+}
+
+@media (min-width: 72rem) {
+  .site-footer__main {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: start;
+    column-gap: 4rem;
+  }
+}
+
+
+/* ==========================================================================
+   12. User preferences
+   ========================================================================== */
+
+/* Reduced motion: no animation or transitions anywhere */
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Windows High Contrast and other forced colour modes: the browser replaces
+   our colours, so keep every state visible with system colours */
+@media (forced-colors: active) {
+  .site :focus-visible {
+    outline-color: Highlight;
+  }
+
+  /* The route line and list markers are drawn with backgrounds, which forced
+     colours remove: paint them in the system text colour instead */
+  .route-section__inner::before,
+  .included-list li::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .route-stop::before {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .plan__badge {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Print: content only, with link addresses written out */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .route-section__inner::before,
+  .route-stop::before {
+    display: none;
+  }
+
+  .route-section--ink {
+    color: #000;
+    background: none;
+  }
+
+  .route-section__inner {
+    padding-block: 1.5rem;
+  }
+
+  .route-section__content a[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+}

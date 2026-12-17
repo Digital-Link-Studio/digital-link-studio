@@ -1,0 +1,46 @@
+---
+// Growth Partnership levels, side by side, then what every level includes.
+// Prices come from src/data/home.ts, which also feeds the structured data.
+import RouteSection from '../RouteSection.astro';
+import { CTA_LABEL } from '../../data/site';
+import { partnershipPlans, includedInEveryPlan, formatUsd } from '../../data/home';
+---
+<RouteSection stop="The Growth Partnership" id="growth-partnership">
+  <header class="section-heading">
+    <h2 class="section-heading__title">Three levels of partnership. One standard of work.</h2>
+    <p class="section-heading__intro">
+      Every level includes strategy and execution. What changes is how much of the roadmap
+      your hours can carry, so you know exactly what to expect before we start.
+    </p>
+  </header>
+
+  <ul class="plan-list">
+    {partnershipPlans.map((plan) => (
+      <li class:list={['plan', { 'plan--featured': plan.featuredLabel }]}>
+        <p class="plan__style">
+          {plan.style}
+          {plan.featuredLabel && <>{' '}<span class="plan__badge">{plan.featuredLabel}</span></>}
+        </p>
+        <h3 class="plan__name">{plan.name}</h3>
+        <p class="plan__price">
+          <span class="plan__price-label">Starts at</span>{' '}
+          <span class="plan__amount">{formatUsd(plan.monthlyPrice)}</span><span class="plan__period"> per month</span>
+        </p>
+        <p class="plan__hours">{plan.hours}</p>
+        <p class="plan__text">{plan.text}</p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="plan-extras">
+    <h3 class="plan-extras__title">Included at every level</h3>
+    <ul class="included-list">
+      {includedInEveryPlan.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <div class="plan-extras__action">
+      <a class="button button--primary" href="#growth-snapshot">{CTA_LABEL}</a>
+      <p class="plan-extras__note">Not sure which level fits? That is exactly what the consultation is for.</p>
+    </div>
+  </div>
+</RouteSection>

@@ -1,0 +1,25 @@
+---
+// The Live Growth Snapshot offer: where the route ends. Every call to action on the page leads here.
+import RouteSection from '../RouteSection.astro';
+import { BOOKING_URL } from '../../data/site';
+import { SNAPSHOT_PRICE, formatUsd } from '../../data/home';
+---
+<RouteSection stop="Live Growth Snapshot" route="end" tone="stone" id="growth-snapshot" class="snapshot-offer">
+  <div class="snapshot-offer__layout">
+    <h2 class="snapshot-offer__title">Start with 60 minutes.</h2>
+
+    <div class="snapshot-offer__body">
+      <p>
+        The Live Growth Snapshot is a live session, not a sales call in an audit costume. You talk first.
+        Then we screen share and walk your actual numbers across measurement, site, lifecycle, and messaging,
+        going deepest wherever your own concerns point.
+      </p>
+      <p>
+        You leave with two or three specific opportunities, each with a number attached.
+        Not a list of problems. A place to look.
+      </p>
+      <p class="snapshot-offer__price"><strong>{formatUsd(SNAPSHOT_PRICE)}</strong>, credited in full toward the Growth Audit if you go further.</p>
+      <a class="button button--primary button--large" href={BOOKING_URL}>Book your Live Growth Snapshot</a>
+    </div>
+  </div>
+</RouteSection>

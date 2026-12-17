@@ -1,0 +1,55 @@
+---
+// A page section on "the route": the blue line that runs down the left margin
+// of the homepage, from the hero to the Live Growth Snapshot offer, linking
+// every section. Each section is a stop on it, marked with a dot and, when
+// given, a short stop name.
+//
+// Wide screens: the stop name sits in the margin column beside the content.
+// Narrow screens: it sits above the content, with the line at the left edge.
+//
+// Usage:
+//   <RouteSection stop="The Challenge" tone="stone">…section content…</RouteSection>
+//   <RouteSection stop="Testimonials" stopTag="h2" stopId="testimonials-title">…</RouteSection>
+
+interface Props {
+  /** Stop name shown beside the content. Leave out for a dot only. */
+  stop?: string;
+  /** Render the stop name as a heading when it is the section's only title */
+  stopTag?: 'p' | 'h2';
+  stopId?: string;
+  /** Background: paper (white), stone (light grey) or ink (dark) */
+  tone?: 'paper' | 'stone' | 'ink';
+  /**
+   * Where this section sits on the route:
+   *   start:   the line begins at this section's stop (the hero)
+   *   through: the line runs top to bottom (default)
+   *   end:     the line stops at this section's stop (the destination)
+   *   none:    no line or dot (sections after the destination)
+   */
+  route?: 'start' | 'through' | 'end' | 'none';
+  id?: string;
+  class?: string;
+}
+
+const {
+  stop,
+  stopTag: StopTag = 'p',
+  stopId,
+  tone = 'paper',
+  route = 'through',
+  id,
+  class: className,
+} = Astro.props;
+---
+<section id={id} class:list={['route-section', `route-section--${tone}`, `route-section--route-${route}`, className]}>
+  <div class="route-section__inner container">
+    {stop ? (
+      <StopTag class="route-stop" id={stopId}>{stop}</StopTag>
+    ) : (
+      route !== 'none' && <span class="route-stop" aria-hidden="true"></span>
+    )}
+    <div class="route-section__content">
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+// Frequently asked questions, as native <details> disclosures (Modern Web Guidance, "accordion").
+// No headings inside <summary>: some screen readers drop them. Answers stay findable with
+// the browser's find in page, and the same questions feed the FAQPage structured data.
+import RouteSection from '../RouteSection.astro';
+import { faqs } from '../../data/home';
+---
+<RouteSection stop="Frequently Asked Questions" route="none">
+  <header class="section-heading">
+    <h2 class="section-heading__title" id="faq-title">Questions and answers</h2>
+  </header>
+
+  <div class="faq-list">
+    {faqs.map((faq, index) => (
+      <details class="faq" open={index === 0}>
+        <summary class="faq__question">{faq.question}</summary>
+        <div class="faq__answer">
+          <p>{faq.answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</RouteSection>

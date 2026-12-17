@@ -1,0 +1,54 @@
+---
+// The page shell for the new design. Pages move to this layout one at a time;
+// pages not yet redesigned keep using BaseLayout.astro.
+//
+// Provides: <head> metadata (SeoHead), the self-hosted font, the skip link,
+// header, <main> landmark and footer. A page supplies only its sections.
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import ViewToggle from '../components/ViewToggle.astro';
+import ViewToggleEarly from '../components/ViewToggleEarly.astro';
+import { BOOKING_URL, type PageKey } from '../data/site';
+import '../styles/site.css';
+
+interface Props {
+  /** Which page this is: drives the canonical URL, navigation state and structured data */
+  page: PageKey;
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  /** Where "Book a Live Growth Snapshot" in the header and footer goes. Defaults to the booking page. */
+  ctaHref?: string;
+}
+
+const { page, title, description, ogTitle, ogDescription, ctaHref = BOOKING_URL } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Start the font download early: it styles the hero headline, which is the largest element on screen -->
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <ViewToggleEarly />
+
+  <SeoHead page={page} title={title} description={description} ogTitle={ogTitle} ogDescription={ogDescription} />
+</head>
+<body class="site">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <SiteHeader current={page} ctaHref={ctaHref} />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <SiteFooter current={page} ctaHref={ctaHref} />
+
+  <ViewToggle current={page} />
+</body>
+</html>

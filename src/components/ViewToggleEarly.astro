@@ -1,0 +1,11 @@
+---
+// Goes in <head>. If the visitor chose "Machine" on an earlier page, switch to
+// the Markdown view before the first paint, so the designed page never flashes.
+// It only sets an attribute; src/scripts/view-toggle.js does the rest.
+// Inline because it must run before the stylesheet paints the page.
+---
+<script is:inline>
+  try {
+    if (localStorage.getItem('dls-view') === 'machine') document.documentElement.dataset.view = 'machine';
+  } catch {}
+</script>
